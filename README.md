@@ -22,7 +22,7 @@ Free and open source (GPL-3.0). Made by Saiful Pantho.
 
 1. Open the releases page: https://github.com/Saifulpantho/Hollrback/releases
 2. Download the latest zip (the file whose name starts with hollrback). Do not choose "Source code".
-3. Right-click the zip, choose Extract All, and open the Hollrback folder.
+3. Right-click the zip, choose Extract All, and open the new folder (it has the same name as the zip).
 4. Double-click Hollrback.exe. Windows may say "Windows protected your PC", because the app is not code-signed: click More info, then Run anyway.
 
 ## Three ways to dictate

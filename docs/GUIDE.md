@@ -28,7 +28,7 @@ How the figure was measured: the working set of `Hollrback.exe` from the release
 
 ## Install, update, remove
 
-**For people who just want to use it:** unzip `hollrback-v2.0.zip` (right-click, Extract All), open the `Hollrback` folder and double-click `Hollrback.exe`.
+**For people who just want to use it:** unzip the downloaded zip (right-click, Extract All), open the new folder (it has the same name as the zip) and double-click `Hollrback.exe`.
 
 Windows will probably show "Windows protected your PC", because the app is not code-signed. Click **More info**, then **Run anyway**. It may ask once more for the safe copy.
 
