@@ -50,7 +50,7 @@ Your settings, spellings and prompts are kept in `%APPDATA%\Hollrback`; history,
 
 ## Use
 - Cloud mode: hold your talk key (Right Ctrl to begin with), talk, let go. Or choose "Tap once": tap to start, tap to stop. It warns you half a minute before it stops itself at 5 minutes.
-- Talk key: Right Ctrl, F8, F9, Pause, Scroll Lock, Caps Lock or the Menu key (Settings > General > Dictation). Pause works with Tap once only. With Windows voice typing, any press of the talk key starts typing.
+- Talk key: Right Ctrl, Right Alt, F8, F9, Pause, Scroll Lock, Caps Lock or the Menu key (Settings > General > Dictation). Pause works with Tap once only. With Windows voice typing, any press of the talk key starts typing.
 - Pressing another key while you hold the talk key cancels, so keyboard shortcuts are never sent as speech.
 - Esc cancels, both while it listens and while it writes.
 - You can click elsewhere while it listens; the text goes back to the window you started in. If that window or its title changed, or there is nowhere to type, the text stays on the clipboard and a bubble tells you.
@@ -58,7 +58,6 @@ Your settings, spellings and prompts are kept in `%APPDATA%\Hollrback`; history,
 - Lost the button? Click the tray icon once: the button comes to the front with two rings around it, even if it was hidden or off the screen.
 - Menu (right-click the button or the tray icon): start dictation, copy last dictation, try again, Listen with, Tidy with, Writing style (your starred styles), Private mode, open dashboard, start with Windows, exit.
 - Windows mode: hold your talk key (or click the button to start, click again to stop) and talk. Windows shows its voice typing bar; when you let go, it keeps listening for 1.5 seconds so your last words are not lost, then your words are tidied and pasted back into your window. If you click to another window while talking, the dictation ends there: the words so far are tidied, then pasted back or left on your clipboard. If tidying fails, your words are pasted as they are and a message says why. Esc cancels. If you press Win+H yourself, Windows types straight into the app and nothing is tidied.
-- Ctrl+Alt+H tidies any text you have selected.
 
 ## Dashboard
 Open it from the menu or by double-clicking the tray icon. In the tray menu, the arrow keys move and Enter chooses. Closing the window ends it.
@@ -96,7 +95,6 @@ The connection to your services opens while you talk. Recordings longer than abo
 - In cloud mode your voice goes to the listening service you choose (Google unless you change it). On a free tier the provider may use it and people may read it. Do not dictate anything private.
 - Text the tool copies is marked to stay out of Windows clipboard history and cloud sync.
 - GitHub is contacted once a week to look for a newer version (you can switch this off) and when you press **Check for updates**. Nothing is downloaded until you press **Update now**.
-- Ctrl+Alt+H copies your selected text the ordinary way, so Windows clipboard history can keep that copy.
 - Saved corrections are sent to the tidying AI with each tidy (the newest 20, at most 4,000 characters).
 - Your files are in the roaming part of your Windows account, so on a work or school account they may be copied between PCs.
 - History is on in a new install and stays on this PC. Turn it off any time (Private mode in the tray menu, or Settings); while off nothing is saved or counted. When on, it is deleted after the number of days you choose.

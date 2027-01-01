@@ -46,7 +46,6 @@ global settingTable := Map(
     "ButtonSize", [["small", "medium", "large"], "medium"],
     "StartWithWindows", [["0", "1"], "0"],
     "SaveHistory", [["0", "1"], "0"],
-    "PolishHotkey", [["0", "1"], "0"],
     "KeepDays", [["7", "30", "0"], "0"])
 
 ; Reset cards: card name and the keys that belong to it.

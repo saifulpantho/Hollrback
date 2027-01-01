@@ -901,6 +901,9 @@ session_KeepForRetry() {
     SetTimer(session_SafetyWarning, 0)
     session_EscOff()
     wavPath := ScriptPath("data\recording.wav")
+    ; Make sure the recording folder exists, or the audio cannot be saved there.
+    SplitPath(wavPath, , &dataDir)
+    try DirCreate(dataDir)
     stopResult := ""
     try stopResult := VoiceStop(wavPath)
     ; Keep the audio for Try again only when the engine really saved it.

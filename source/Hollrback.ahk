@@ -38,10 +38,6 @@ A_MaxHotkeysPerInterval := 5000
 sessionInitialized := false
 sessionPhase := "idle"
 sessionRCtrlHeld := false
-; Whether the select-and-tidy shortcut is on, the key Settings asked for, and the key it is registered with.
-gPolishOn := false
-gPolishWanted := ""
-gPolishKey := ""
 btnGui := ""
 gConfigStamp := ""
 ; Keeps the newest cleaned text in memory so Copy last works in private mode.
@@ -73,7 +69,7 @@ if (A_Args.Length >= 3 && A_Args[1] == "--voice-test") {
     ExitApp()
 }
 ;@Ahk2Exe-IgnoreEnd
-; Start the tray application and register the configured hotkey.
+; Start the tray application and register the talk key.
 StartApp()
 ; End the startup section so function definitions are not run.
 return
@@ -96,7 +92,7 @@ RunTestMode() {
         inputText := ReadUtf8(inputPath)
         if (Trim(inputText, " `t`r`n") == "")
             throw Error("Input is empty.")
-        ; Use the same cleanup path as the hotkey, with no clipboard calls.
+        ; Use the same cleanup path as dictation, with no clipboard calls.
         result := CleanText(inputText)
         if (!result.ok)
             throw Error(result.error)
@@ -126,7 +122,7 @@ RunTestMode() {
 }
 ;@Ahk2Exe-IgnoreEnd
 
-; Create the tray icon, load settings and register the configured hotkey.
+; Create the tray icon, load settings and register the talk key.
 StartApp() {
     ; A newly downloaded copy only installs itself over the old one, then leaves.
     if (A_IsCompiled && A_Args.Length >= 2 && A_Args[1] == "--update")
@@ -168,40 +164,6 @@ StartApp() {
     if (openKeys)
         SetTimer(() => OpenDashboard("--keys"), -100)
     UpdateInit()
-    ; Turn the select-and-tidy shortcut on only when Settings has it on.
-    ApplyPolishHotkey(config)
-}
-
-; Switch the select-and-tidy shortcut on or off to match Settings; it stays off unless switched on.
-ApplyPolishHotkey(config) {
-    global gPolishOn, gPolishWanted, gPolishKey
-    ; Do nothing when the shortcut is already as Settings asks.
-    if (config.polishHotkey == gPolishOn && config.hotkey == gPolishWanted)
-        return
-    gPolishWanted := config.hotkey
-    ; Switch off the key that is registered now, if any.
-    if (gPolishOn) {
-        try Hotkey(gPolishKey, OnPolishHotkey, "Off")
-        gPolishOn := false
-    }
-    if (!config.polishHotkey)
-        return
-    ; Register the key exactly as configured, or the default when it is rejected.
-    try {
-        Hotkey(config.hotkey, OnPolishHotkey)
-        gPolishKey := config.hotkey
-    } catch {
-        try {
-            Hotkey("^!h", OnPolishHotkey)
-            gPolishKey := "^!h"
-            LogErrorLine("Invalid hotkey in config.ini; using ^!h.")
-        } catch {
-            LogErrorLine("Could not register a hotkey.")
-            ButtonSetState("error")
-            return
-        }
-    }
-    gPolishOn := true
 }
 
 ; Leave when another copy is already running; a copy that is closing gets a few seconds to finish.
@@ -249,92 +211,6 @@ RecoverFromError(err, mode) {
     ; Say so on screen too, unless messages are switched off.
     try BubbleShow("note", true, "Something went wrong. Please try again.")
     return 1
-}
-
-; Clean the selected text and paste the answer into the same window.
-OnPolishHotkey(*) {
-    global gCancelRequest, sessionPhase, gLastText, gTargetApp
-    ; Dictation and this share one busy state, so they never overlap.
-    if (sessionPhase != "idle")
-        return
-    sessionPhase := "processing"
-    gCancelRequest := false
-    savedClip := ""
-    clipboardSaved := false
-    try {
-        ; Wait until modifier keys are released before sending Ctrl+C.
-        for modifier in ["Ctrl", "Alt", "Shift", "LWin", "RWin"] {
-            if (!KeyWait(modifier, "T5")) {
-                ButtonSetState("error")
-                return
-            }
-        }
-        ; Remember which window should receive the pasted result.
-        targetHwnd := WinExist("A")
-        ; Save the complete clipboard before clearing it.
-        savedClip := session_TakeClipboard()
-        clipboardSaved := true
-        A_Clipboard := ""
-        ; In a terminal Ctrl+C stops the running program, so the other copy key is used there.
-        windowClass := ""
-        try windowClass := WinGetClass("ahk_id " targetHwnd)
-        Send(RegExMatch(windowClass, "^(ConsoleWindowClass|CASCADIA_HOSTING_WINDOW_CLASS|mintty|PuTTY|VirtualConsoleClass)$") ? "^{Insert}" : "^c")
-        if (!ClipWait(2) || A_Clipboard == "") {
-            ; Nothing was selected, so put the old clipboard back.
-            A_Clipboard := savedClip
-            ButtonSetState("error")
-            BubbleShow("note", true, "Select some text first")
-            return
-        }
-        selected := A_Clipboard
-        session_EscOn()
-        ButtonSetState("writing")
-        ; The selected text belongs to the program in front.
-        gTargetApp := ""
-        try gTargetApp := WinGetProcessName("A")
-        result := CleanText(selected)
-        ; Esc leaves the selection as it was.
-        if (gCancelRequest) {
-            A_Clipboard := savedClip
-            ButtonSetState("ready")
-            return
-        }
-        ; Never replace the selection when the request fails.
-        if (!result.ok) {
-            A_Clipboard := savedClip
-            ReportProblem(result.error)
-            return
-        }
-        cleaned := result.text
-        ; Save one history line after a successful cleanup when enabled.
-        if (result.saveHistory) {
-            try AppendHistory(result.provider, result.model, selected, cleaned, , true)
-            catch {
-            }
-        }
-        ; Remember the result for Copy last.
-        gLastText := cleaned
-        ; Paste only when the original window is still active.
-        if (WinActive("ahk_id " targetHwnd)) {
-            SetPrivateClipboard(session_SafeForTarget(cleaned, targetHwnd))
-            session_PasteKeys(targetHwnd)
-            ButtonSetState("done")
-            session_RestoreLater(savedClip)
-        } else {
-            ; Leave the answer on the clipboard when the window changed.
-            SetPrivateClipboard(cleaned)
-            ButtonSetState("ready")
-            BubbleShow("clipboard", true)
-        }
-    } catch as err {
-        ; Restore the clipboard and show a clear message on unexpected errors.
-        if (clipboardSaved)
-            try A_Clipboard := savedClip
-        ReportProblem(err.Message)
-    } finally {
-        session_EscOff()
-        sessionPhase := "idle"
-    }
 }
 
 ; Send one WAV file to the speech service named in config.ini.
@@ -466,8 +342,6 @@ WatchSettings() {
     BubbleSetMode(config.bubbles)
     ; Keep the Start with Windows shortcut in step with the setting.
     ApplyStartWithWindows(config.startWithWindows)
-    ; Switch the select-and-tidy shortcut to match Settings.
-    ApplyPolishHotkey(config)
 }
 
 ; Copy the newest cleaned dictation (from memory, else from history) to the clipboard.
@@ -505,16 +379,6 @@ OpenDashboard(page := "") {
 IsKeyProblem(rawText) {
     lower := StrLower(rawText)
     return RegExMatch(rawText, "^HTTP (401|403)") || InStr(lower, "api key") || InStr(lower, "gemini key")
-}
-
-; Show a problem on the button, log it and say what went wrong.
-ReportProblem(rawText) {
-    LogErrorLine(rawText)
-    ButtonSetState("error")
-    if (IsKeyProblem(rawText))
-        BubbleShow("key")
-    else
-        BubbleShow("note", true, FriendlyError(rawText))
 }
 
 ; Tidy spoken words, or keep them exactly as heard when Skip tidying is on.
@@ -601,10 +465,6 @@ LoadAppConfig() {
     ; Use the [General] section when it exists.
     if (sections.Has("general"))
         general := sections["general"]
-    ; Read the hotkey and fall back to Ctrl+Alt+H when it is missing.
-    hotkeyText := Trim(GetIniValue(general, "hotkey", "^!h"), " `t")
-    if (hotkeyText == "")
-        hotkeyText := "^!h"
     ; Accept local, laptop, cloud, google, or a configured svc_ section as the provider.
     provider := StrLower(Trim(GetIniValue(general, "provider", "google"), " `t"))
     ; An unknown name stays as it is, so it is reported and never swapped for Google.
@@ -648,9 +508,8 @@ LoadAppConfig() {
     if (TalkKeyName(talkKey) == "")
         talkKey := "rctrl"
     checkUpdates := Trim(GetIniValue(general, "checkupdates", "1"), " `t") != "0"
-    ; The select-and-tidy shortcut (Ctrl+Alt+H) is off unless switched on in Settings.
-    polishHotkey := GetIniValue(general, "polishhotkey", "0") == "1"
-    return {talkKey: talkKey, checkUpdates: checkUpdates, polishHotkey: polishHotkey, backupModel: backupModel, backup: backup, skipTidy: skipTidy, bubbles: bubbles, trigger: trigger, sounds: sounds, showButton: showButton, buttonSize: buttonSize, opacity: opacity, dictation: dictation, style: style, hotkey: hotkeyText, provider: provider, saveHistory: saveHistory, keepDays: keepDays, startWithWindows: startWithWindows, sections: sections}
+    ; Hand every setting to the rest of the app as one object.
+    return {talkKey: talkKey, checkUpdates: checkUpdates, backupModel: backupModel, backup: backup, skipTidy: skipTidy, bubbles: bubbles, trigger: trigger, sounds: sounds, showButton: showButton, buttonSize: buttonSize, opacity: opacity, dictation: dictation, style: style, provider: provider, saveHistory: saveHistory, keepDays: keepDays, startWithWindows: startWithWindows, sections: sections}
 }
 
 ; Turn a raw error into a few plain words for the message on screen.
@@ -752,17 +611,14 @@ SwitchProvider(provider) {
 }
 
 ; Append one UTF-8 JSON line with the cleanup details to history.jsonl.
-AppendHistory(provider, model, before, after, appName := "", typed := false) {
+AppendHistory(provider, model, before, after, appName := "") {
     DirCreate(ScriptPath("data"))
     ; Build one JSON line with escaped text fields and a readable time.
-    line := '{"time":"' AiJsonEscape(FormatTime(A_Now, "yyyy-MM-dd HH:mm:ss")) '","provider":"' AiJsonEscape(provider) '","model":"' AiJsonEscape(model) '","before":"' AiJsonEscape(before) '","after":"' AiJsonEscape(after) '"' (appName == "" ? "" : ',"app":"' AiJsonEscape(appName) '"') (typed ? ',"typed":1' : "") '}' "`n"
+    line := '{"time":"' AiJsonEscape(FormatTime(A_Now, "yyyy-MM-dd HH:mm:ss")) '","provider":"' AiJsonEscape(provider) '","model":"' AiJsonEscape(model) '","before":"' AiJsonEscape(before) '","after":"' AiJsonEscape(after) '"' (appName == "" ? "" : ',"app":"' AiJsonEscape(appName) '"') '}' "`n"
     ; Add to the Home page totals first, so a first-time build from history does not count this line twice.
-    ; Typed text that was only tidied (Ctrl+Alt+H) was not spoken, so it is left out.
-    if !typed {
-        title := ""
-        try title := WinGetTitle("A")
-        try TallyEdit(UserDir(A_ScriptDir), (t) => TallyAdd(t, A_Now, before, after, appName, title, gUsedStyle))
-    }
+    title := ""
+    try title := WinGetTitle("A")
+    try TallyEdit(UserDir(A_ScriptDir), (t) => TallyAdd(t, A_Now, before, after, appName, title, gUsedStyle))
     ; The dashboard rewrites this file too, so add the line under the shared lock.
     FileLock(AppendLine.Bind(ScriptPath("data\history.jsonl"), line))
 }

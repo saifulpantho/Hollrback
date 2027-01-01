@@ -61,9 +61,10 @@ UpdateNotice(release, startNow := false) {
     window.SetFont("s10", "Segoe UI")
     window.SetFont(, "Segoe UI Variable Text")
     window.AddText("w340", "Hollrback " release.version " is ready.`nYour settings stay as they are.")
-    status := window.AddText("w340 r2", "Nothing is downloaded until you press Update now.")
     ; Only the built app can replace itself, and only with a download that can be checked.
     canInstall := ReleaseInstallable(release)
+    ; Say how to get the new version, naming Update now only when that button is shown.
+    status := window.AddText("w340 r2", canInstall ? "Nothing is downloaded until you press Update now." : "To get it, press What's new and download it from that page.")
     if (canInstall) {
         update := window.AddButton("w140 h30 Default", "Update now")
         update.OnEvent("Click", (*) => UpdateStart(release, status, update))
