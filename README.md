@@ -1,5 +1,7 @@
 # Hollrback
 
+Click the button or hold your talk key, speak, and clean text appears where you're typing.
+
 Dictate in English and get clean text, on Windows. Free, open source (GPL-3.0). Made by Saiful Pantho.
 
 ## What it does
