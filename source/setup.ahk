@@ -103,9 +103,12 @@ CopyToHome(from, home) {
             files.Push(SubStr(A_LoopFileFullPath, StrLen(from) + 2))
     list := ""
     swapped := []
+    ; The file being worked on and where it was going, kept for the error log.
+    current := "", destination := ""
     try {
         ; Copy everything beside the old files first, so a failure here changes nothing.
         for name in files {
+            current := name, destination := home "\" name ".new"
             SplitPath(home "\" name, , &parent)
             DirCreate(parent)
             FileCopy(from "\" name, home "\" name ".new", true)
@@ -113,12 +116,16 @@ CopyToHome(from, home) {
         }
         ; Then swap them in, keeping each old file until all are in place.
         for name in files {
+            current := name, destination := home "\" name
             if FileExist(home "\" name)
                 FileMove(home "\" name, home "\" name ".old", true)
             swapped.Push(name)
             FileMove(home "\" name ".new", home "\" name, true)
         }
     } catch as err {
+        ; Add the Windows error code and the file to the message that goes in errors.log; read the code before the clean-up changes it.
+        code := A_LastError
+        err.Message .= " (Windows error " code ", file " current ", to " destination ")"
         for name in swapped
             try FileMove(home "\" name ".old", home "\" name, true)
         for name in files

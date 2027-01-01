@@ -21,6 +21,21 @@
 .rank.secret{border:2px dashed var(--muted);cursor:default;color:var(--muted)}
 .rank.secret .dot{border:2px dashed var(--muted);box-sizing:border-box}
 
+/* The Home drawings move, as in the mock-up: outlines draw themselves, the rank logo's wave runs and its side lines flicker. */
+#home .draw{stroke-dasharray:1.05;animation:draw 1.4s ease both}
+#home .wavebar{animation:sway 1.6s linear infinite}
+#home .lines path{animation:flick 1.2s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+@keyframes sway{from{transform:translateX(0)}to{transform:translateX(-28px)}}
+@keyframes flick{0%,100%{opacity:.25}50%{opacity:1}}
+/* A click that only redraws the page does not make the outlines draw themselves again. */
+#home.drawn .draw{animation:none}
+/* The coloured squiggle under the rank name, without the dark-mode outline. */
+.scr{display:block;margin-top:2px;max-width:100%}
+body.dark svg.ink.scr{filter:none}
+/* No movement on Home for people who ask Windows for less of it. */
+@media(prefers-reduced-motion:reduce){#home,#home *{animation:none!important;transition:none!important}}
+
 /* Holler of the week: a dark card in both looks. */
 #home .card.feature{background:var(--feature);color:#FFF8EC}
 .feature .withicon{display:flex;align-items:center;gap:10px}

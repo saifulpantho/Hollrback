@@ -72,6 +72,8 @@
     var side = add(top, "div", "heroside");
     add(side, "div", "sub", "Your voice rank");
     add(side, "div", "rankname", rank[0]);
+    // The hand-drawn squiggle under the rank name, in the rank's colour.
+    draw(side, '<svg class="ink scr" width="220" height="14" viewBox="0 0 220 14" aria-hidden="true"><path class="draw" pathLength="1" d="M4 9 C50 3 120 12 216 5" style="stroke:' + rank[1] + ';stroke-width:6"></path></svg>');
     var line = shown === got && next ? num(data.allWords) + " words. A new rank unlocks in " + num(next[3] - data.allWords) + "." : rank[4];
     add(side, "div", "say", line);
     var track = add(box, "div", "track");
@@ -242,8 +244,13 @@
     if (!data.apps.length) add(where, "p", "sub", "Nothing yet this week.");
   }
 
+  // True only right after new numbers arrive, so the outlines draw themselves then and not on every click.
+  var fresh = true;
+
   // Draw the whole page from the last message.
   function render() {
+    root.classList.toggle("drawn", !fresh);
+    fresh = false;
     root.textContent = "";
     var head = add(root, "div", "head");
     add(head, "h1", "", "Ready to holler?");
@@ -269,7 +276,7 @@
     render();
     if (navButton) navButton.addEventListener("click", function () { spin += 1; load(); });
     if (window.chrome && window.chrome.webview) window.chrome.webview.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "home") { data = e.data; render(); }
+      if (e.data && e.data.type === "home") { data = e.data; fresh = true; render(); }
     });
   }
 
