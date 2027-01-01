@@ -92,6 +92,21 @@ StopOtherCopies() {
         }
 }
 
+; Move one file, trying again for about 5 seconds in case something is holding it for a moment.
+MoveWithRetry(from, to) {
+    Loop 20 {
+        try {
+            ; No overwrite flag: with it, AutoHotkey can report "file not found" in place of Windows' real error.
+            FileMove(from, to)
+            return
+        } catch as err {
+            if (A_Index = 20)
+                throw err
+            Sleep(250)
+        }
+    }
+}
+
 ; Copy the program into its permanent home; only its own files, and write down which ones.
 CopyToHome(from, home) {
     from := FullPath(from)
@@ -117,10 +132,13 @@ CopyToHome(from, home) {
         ; Then swap them in, keeping each old file until all are in place.
         for name in files {
             current := name, destination := home "\" name
-            if FileExist(home "\" name)
-                FileMove(home "\" name, home "\" name ".old", true)
+            if FileExist(home "\" name) {
+                ; A leftover from an earlier copy would block the move.
+                try FileDelete(home "\" name ".old")
+                MoveWithRetry(home "\" name, home "\" name ".old")
+            }
             swapped.Push(name)
-            FileMove(home "\" name ".new", home "\" name, true)
+            MoveWithRetry(home "\" name ".new", home "\" name)
         }
     } catch as err {
         ; Add the Windows error code and the file to the message that goes in errors.log; read the code before the clean-up changes it.
