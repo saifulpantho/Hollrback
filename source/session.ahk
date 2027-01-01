@@ -1039,8 +1039,8 @@ session_PasteToTarget(textToPaste, targetHwnd, targetTitle) {
             return "notpasted"
         ; Send the paste keys.
         session_PasteKeys(targetHwnd)
-        ; A web page with no box picked may ignore the paste, so the words stay on the clipboard.
-        if (spot = "page")
+        ; A web page with no box picked may ignore the paste; if the words did not land, they stay on the clipboard.
+        if (spot = "page" && !TextBoxLanded(targetHwnd, textToPaste))
             return "notpasted"
         ; Show the check mark; the old clipboard comes back a moment later.
         ButtonSetState("done")
@@ -1093,13 +1093,20 @@ session_PasteToTarget(textToPaste, targetHwnd, targetTitle) {
     }
     ; Send the paste, let the keys arrive, go back, and restore the clipboard a moment later.
     session_PasteKeys(targetHwnd)
-    if (spot = "box")
+    ; With a box picked, give the keys a moment; on a bare web page, look whether the words landed.
+    landed := true
+    if (spot = "box") {
         ButtonSetState("done")
-    Sleep(200)
+        Sleep(200)
+    } else
+        landed := TextBoxLanded(targetHwnd, textToPaste)
     session_Reactivate(previousHwnd)
-    ; A web page with no box picked may ignore the paste, so the words stay on the clipboard.
-    if (spot = "page")
+    ; Words that did not land stay on the clipboard.
+    if (!landed)
         return "notpasted"
+    ; The bare web page case gets its check mark only now.
+    if (spot = "page")
+        ButtonSetState("done")
     session_RestoreLater(previousClip)
     return "pasted"
 }

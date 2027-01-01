@@ -53,7 +53,7 @@ Your settings, spellings and prompts are kept in `%APPDATA%\Hollrback`; history,
 - Talk key: Right Ctrl, Right Alt, F8, F9, Pause, Scroll Lock, Caps Lock or the Menu key (Settings > General > Dictation). Pause works with Tap once only. With Windows voice typing, any press of the talk key starts typing.
 - Pressing another key while you hold the talk key cancels, so keyboard shortcuts are never sent as speech.
 - Esc cancels, both while it listens and while it writes.
-- You can click elsewhere while it listens; the text goes back to the window you started in. If that window or its title changed, or there is nowhere to type, the text stays on the clipboard and a bubble tells you. In Chrome, Edge and apps built like them, with no text box picked, the paste is still tried and the text also stays on the clipboard with the same bubble.
+- You can click elsewhere while it listens; the text goes back to the window you started in. If that window or its title changed, or there is nowhere to type, the text stays on the clipboard and a bubble tells you. In Chrome, Edge and apps built like them, with no text box picked, the paste is still tried; only if no text box then shows your words do they stay on the clipboard with the same bubble.
 - Floating button: click to start or stop, drag to move, right-click for the menu.
 - Lost the button? Click the tray icon once: the button comes to the front with two rings around it, even if it was hidden or off the screen.
 - Menu (right-click the button or the tray icon): start dictation, copy last dictation, try again, Listen with, Tidy with, Writing style (your starred styles), Private mode, open dashboard, start with Windows, exit.
