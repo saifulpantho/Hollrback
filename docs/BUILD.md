@@ -3,7 +3,7 @@
 Needs: AutoHotkey v2 and Ahk2Exe (in AutoHotkey's `Compiler` folder).
 Run everything in PowerShell from the project folder.
 
-When you finish, `dist` holds only `hollrback-v2.0.zip` from the latest build. That is what people download.
+When you finish, `dist` holds only `hollrback-v2.1.zip` from the latest build. That is what people download.
 `dist\Hollrback\` is only a working folder while you build, and you delete it at the end.
 
 1. Delete the old `dist\Hollrback` folder and any older zip in `dist`, then make `dist\Hollrback\dashboard`.
@@ -25,7 +25,7 @@ $ahk = "$env:LOCALAPPDATA\Programs\AutoHotkey"
    - `source\lib\WebView2\64bit\WebView2Loader.dll`
    - `source\lib\LICENSE`
 5. Check that `dist\Hollrback` has **no `data` folder**, no `*.key` and no `history.jsonl`.
-6. Open `dist\Hollrback`, select everything inside it and zip that as `hollrback-v2.0.zip`. File Explorer makes the zip
+6. Open `dist\Hollrback`, select everything inside it and zip that as `hollrback-v2.1.zip`. File Explorer makes the zip
    inside this folder, so **move it up into `dist`** before step 7. `Hollrback.exe` must sit at the top of the zip, not
    inside another folder, or **Update now** refuses it. There is no installer: the app's welcome screen does the setting up.
 7. Delete the `dist\Hollrback` folder, so only the zip is left.
@@ -41,5 +41,5 @@ that name and refuses the download unless its size and SHA-256 fingerprint match
 notice offers only **What's new**. To put the fingerprint in the release notes:
 
 ```powershell
-Get-FileHash dist\hollrback-v2.0.zip -Algorithm SHA256
+Get-FileHash dist\hollrback-v2.1.zip -Algorithm SHA256
 ```

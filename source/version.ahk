@@ -2,8 +2,8 @@
 ; The one place the version number is written; both exe files take it from here.
 
 ; Name, version and author written into the built exe files.
-;@Ahk2Exe-SetFileVersion 2.0.0.0
-;@Ahk2Exe-SetProductVersion 2.0.0.0
+;@Ahk2Exe-SetFileVersion 2.1.0.0
+;@Ahk2Exe-SetProductVersion 2.1.0.0
 ;@Ahk2Exe-SetProductName Hollrback
 ;@Ahk2Exe-SetDescription Hollrback
 ;@Ahk2Exe-SetCompanyName Saiful Pantho
@@ -16,7 +16,7 @@ AppRepo() {
 
 ; The version shown on the About card; keep it the same as the two version lines above.
 AppVersionText() {
-    return "2.0"
+    return "2.1"
 }
 
 ; True when this copy can install the release itself: the built app, with a download it can check.
