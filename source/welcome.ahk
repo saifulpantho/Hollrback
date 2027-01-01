@@ -18,6 +18,20 @@ HandOver() {
     return true
 }
 
+; True when the installed program is newer than this one: a higher version number or, for the same number, built later.
+InstalledIsNewer(installed, mine) {
+    try {
+        order := VerCompare(FileGetVersion(installed), FileGetVersion(mine))
+        if (order != 0)
+            return order > 0
+        ; The file time is the build time and survives zipping, but only to 2 seconds.
+        return DateDiff(FileGetTime(installed, "M"), FileGetTime(mine, "M"), "Seconds") > 2
+    } catch {
+        ; Nothing is installed, or it cannot be read.
+        return false
+    }
+}
+
 ; Show it on the first start, and again when a different copy is run while a permanent one exists.
 WelcomeNeeded() {
     general := ReadIni(ScriptPath("config.ini"))
@@ -35,6 +49,15 @@ ShowWelcome() {
         ExitApp()
     }
     atHome := SameFolder(A_ScriptDir, HomeDir())
+    ; An older download never replaces a newer installed copy; the installed one is opened instead.
+    if (!atHome && FileExist(HomeDir() "\dashboard\HollrbackDashboard.exe") && InstalledIsNewer(HomeDir() "\Hollrback.exe", A_ScriptFullPath)) {
+        MsgBox("A newer Hollrback is already installed, so that one will open.", "Hollrback", "Iconi T10")
+        try {
+            Run('"' HomeDir() '\Hollrback.exe"', HomeDir())
+            ExitApp()
+        }
+        return false
+    }
     again := WelcomedBefore()
     ; A first run starts with Start with Windows off and Keep safe on; an update keeps the saved choice.
     screen := WelcomeScreen(
