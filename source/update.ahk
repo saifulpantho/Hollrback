@@ -109,8 +109,8 @@ UpdateNow(release, status, button) {
         DirCreate(folder "\app")
         zip := folder "\new.zip"
         Download(release.zipUrl, zip)
-        ; The file must be exactly the one GitHub describes.
-        if (FileGetSize(zip) != release.size || "sha256:" FileSha256(zip) != StrLower(release.digest))
+        ; The file must be exactly the one GitHub describes; with no exact size (0), the fingerprint alone decides.
+        if ((release.size && FileGetSize(zip) != release.size) || "sha256:" FileSha256(zip) != StrLower(release.digest))
             throw Error("The download did not match, so it was thrown away.")
         status.Value := "Installing..."
         if (RunWait('"' A_WinDir '\System32\tar.exe" -xf "' zip '" -C "' folder '\app"', folder, "Hide") != 0)
