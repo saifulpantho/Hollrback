@@ -25,7 +25,9 @@ $ahk = "$env:LOCALAPPDATA\Programs\AutoHotkey"
    - `source\lib\WebView2\64bit\WebView2Loader.dll`
    - `source\lib\LICENSE`
 5. Check that `dist\Hollrback` has **no `data` folder**, no `*.key` and no `history.jsonl`.
-6. Zip the folder as `dist\hollrback-v2.0.zip`. There is no installer: the app's welcome screen does the setting up.
+6. Open the folder, select everything inside it and zip that as `dist\hollrback-v2.0.zip`. `Hollrback.exe` must sit at the top
+   of the zip, not inside another folder, or **Update now** refuses it. There is no installer: the app's welcome screen
+   does the setting up.
 7. Delete the `dist\Hollrback` folder, so only the zip is left.
 
 The version number is in `source\version.ahk`; the two programs take it from there.
