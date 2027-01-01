@@ -1,7 +1,6 @@
 # Hollrback
 
 Dictate and get clean text, on Windows. Add your language in Settings; how well it works depends on the AI you choose. Author: Saiful Pantho
-(Project folder: HollrBack.)
 
 ## Why Hollrback exists
 
@@ -44,7 +43,7 @@ The first screen asks three things:
 
 **Removing:** open the dashboard > Settings > Remove Hollrback. Your settings, words, history and saved keys are kept unless you switch on **Also delete my data**.
 
-The `dist` folder holds only `hollrback-v2.0.zip`. The app in it does not need AutoHotkey or Python. The dashboard needs Microsoft's WebView2 runtime, which most up-to-date Windows PCs already have. To build it again by hand, follow `docs\BUILD.md`.
+The app in the zip does not need AutoHotkey or Python. The dashboard needs Microsoft's WebView2 runtime, which most up-to-date Windows PCs already have. To build the zip yourself, follow `docs\BUILD.md`.
 
 Your settings, spellings and prompts are kept in `%APPDATA%\Hollrback`; history, saved fixes, recordings and the Home totals are kept in `%LOCALAPPDATA%\Hollrback` (this PC only). Both are apart from the program, so updating keeps them. An older version's files are copied there on the first run; nothing is deleted.
 
@@ -159,4 +158,4 @@ powershell -ExecutionPolicy Bypass -File tools\make-icon.ps1
 
 ## How Hollrback writes back
 
-Under Settings, General, pick which AI tidies your words (a local model on this PC or a cloud service) and its model.
+Under Settings, AI and keys, pick which AI tidies your words (a local model on this PC or a cloud service) and its model.
