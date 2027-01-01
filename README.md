@@ -20,7 +20,7 @@ Dictate in English and get clean text, on Windows. Free, open source (GPL-3.0). 
 ## Good to know
 
 - Windows only.
-- An AI service you connect may charge you.
+- If you connect a paid AI service, it may charge you.
 
 ## Download and run
 
