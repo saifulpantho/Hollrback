@@ -226,7 +226,7 @@ OnAppMessage(what, *) {
         gLastText := ""
     ; Update now was pressed on the dashboard's About card.
     else if (what = 4)
-        SetTimer(UpdateOffer.Bind(true), -10)
+        SetTimer(UpdateFromDashboard, -10)
     else
         SetTimer(ReadSettingsSoon, -200)
 }

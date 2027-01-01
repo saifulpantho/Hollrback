@@ -117,33 +117,38 @@ UpdateNow(release, status, button) {
         program := folder "\app\Hollrback.exe"
         if (!FileExist(program) || !FileExist(folder "\app\dashboard\HollrbackDashboard.exe"))
             throw Error("The download does not hold the program.")
-        UpdateHandOver(folder, program, status)
+        UpdateHandOver(folder, program, status, button)
     } catch as err {
-        UpdateBusy(false)
         try DirDelete(folder, true)
         LogErrorLine("Update failed: " err.Message)
-        try {
-            status.Value := "The update did not work. Nothing was changed."
-            button.Enabled := true
-        }
+        UpdateFailed(status, button)
     }
 }
 
 ; Start the new program and close this one, but never in the middle of a dictation.
-UpdateHandOver(folder, program, status) {
+UpdateHandOver(folder, program, status, button) {
     global sessionPhase
     if (sessionPhase != "idle") {
         try status.Value := "Waiting for your dictation to finish..."
-        SetTimer(UpdateHandOver.Bind(folder, program, status), -500)
+        SetTimer(UpdateHandOver.Bind(folder, program, status, button), -500)
         return
     }
     try {
         Run('"' program '" --update "' A_ScriptDir '"', folder "\app")
         ExitApp()
     } catch as err {
-        UpdateBusy(false)
         LogErrorLine("Update failed: " err.Message)
-        try status.Value := "The update did not work. Nothing was changed."
+        UpdateFailed(status, button)
+    }
+}
+
+; Show that the update failed, even if the notice was closed, and let Update now be pressed again.
+UpdateFailed(status, button) {
+    UpdateBusy(false)
+    try {
+        status.Value := "The update did not work. Nothing was changed."
+        button.Enabled := true
+        status.Gui.Show("NoActivate")
     }
 }
 
@@ -153,11 +158,19 @@ UpdateWaiting() {
     return version != "" && VerCompare(version, AppVersionText()) > 0 ? version : ""
 }
 
+; Update now from the dashboard; a named function, so repeats of its message reset one timer instead of adding more.
+UpdateFromDashboard() {
+    UpdateOffer(true)
+}
+
 ; Bring the update notice back from the tray menu, or install at once for the dashboard's Update now.
 UpdateOffer(startNow := false) {
     release := LatestRelease()
     if (release.version != "" && VerCompare(release.version, AppVersionText()) > 0)
         UpdateNotice(release, startNow)
+    ; The dashboard promised a window, and message bubbles may be off. 0x40000 keeps it on top.
+    else if (startNow)
+        MsgBox("Could not check for the update. Try again.", "Hollrback", "Icon! 0x40000")
     else
         BubbleShow("note", true, "Could not check for the update. Try again")
 }
