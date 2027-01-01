@@ -563,8 +563,8 @@ LogErrorLine(rawText) {
     oneLine := RegExReplace(rawText, "[\r\n]+", " ")
     ; A server's error reply may repeat what was said, so only its status number is kept.
     oneLine := RegExReplace(oneLine, "(HTTP \d{3}).*", "$1")
-    if (StrLen(oneLine) > 300)
-        oneLine := SubStr(oneLine, 1, 300) "..."
+    if (StrLen(oneLine) > 900)
+        oneLine := SubStr(oneLine, 1, 900) "..."
     try {
         DirCreate(ScriptPath("data"))
         ; Keep only the newest part of the log once it grows past about 90 KB.

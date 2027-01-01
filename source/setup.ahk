@@ -108,10 +108,12 @@ MoveWithRetry(from, to) {
 }
 
 ; Copy one file to its real name and check it arrived whole, trying again for about 5 seconds.
-CopyWithRetry(from, to) {
+CopyWithRetry(from, to, &step) {
     Loop 20 {
         try {
+            step := "copying the new file"
             FileCopy(from, to, true)
+            step := "checking the size of the copy"
             if (FileGetSize(to) != FileGetSize(from))
                 throw Error("The copy is not the same size.")
             return
@@ -133,6 +135,15 @@ DeleteWithRetry(path) {
     }
 }
 
+; Name any other Hollrback processes still running, for the error log.
+OtherCopiesRunning() {
+    found := ""
+    try for process in ComObjGet("winmgmts:").ExecQuery("SELECT ProcessId, Name FROM Win32_Process WHERE Name='Hollrback.exe' OR Name='HollrbackDashboard.exe'")
+        if (process.ProcessId != ProcessExist())
+            found .= " " process.Name " " process.ProcessId
+    return found == "" ? "none" : Trim(found)
+}
+
 ; Copy the program into its permanent home; only its own files, and write down which ones.
 CopyToHome(from, home) {
     from := FullPath(from)
@@ -148,33 +159,46 @@ CopyToHome(from, home) {
     newHome := !DirExist(home)
     ; The file being worked on and where it was going, kept for the error log.
     current := "", destination := ""
+    ; The step under way, when it began and whether the file was already there, also for the error log.
+    step := "starting", stepStart := A_TickCount, existed := false
     try {
         ; Copy straight to the real names, because Windows can hold a just-written program and refuse to rename it.
         for name in files {
             current := name, destination := home "\" name
+            existed := FileExist(destination) != ""
+            step := "creating the folder", stepStart := A_TickCount
             SplitPath(destination, , &parent)
             DirCreate(parent)
             older := false
-            if FileExist(destination) {
+            if existed {
                 ; An older copy is moved out of the way first, so it can be put back if anything fails.
                 try FileDelete(destination ".old")
+                step := "moving the old file aside", stepStart := A_TickCount
                 MoveWithRetry(destination, destination ".old")
                 older := true
             }
             changed.Push({name: name, older: older})
-            CopyWithRetry(from "\" name, destination)
+            stepStart := A_TickCount
+            CopyWithRetry(from "\" name, destination, &step)
             list .= name "`n"
         }
     } catch as err {
         ; Add the Windows error code and the file to the message that goes in errors.log; read the code before the clean-up changes it.
         code := A_LastError
-        err.Message .= " (Windows error " code ", file " current ", to " destination ")"
-        ; Undo: take away what was copied and put the older files back.
+        seconds := Round((A_TickCount - stepStart) / 1000, 1)
+        err.Message .= " (failed at: " step "; Windows error " code "; path: " destination "; already there: " (existed ? "yes" : "no")
+        err.Message .= "; after " seconds " s; copying from: " from "\" current "; other Hollrback processes: " OtherCopiesRunning() ")"
+        ; Undo: take away what was copied and put the older files back, noting any file that could not be restored.
         for item in changed {
             target := home "\" item.name
             DeleteWithRetry(target)
-            if (item.older)
+            if (item.older) {
                 try MoveWithRetry(target ".old", target)
+                catch
+                    err.Message .= " (failed at: restoring the old file; Windows error " A_LastError "; path: " target ")"
+            } else if FileExist(target) {
+                err.Message .= " (failed at: removing the new file; path: " target ")"
+            }
         }
         ; A failed first copy leaves no empty folders; DirDelete never removes a folder that has something in it.
         for part in ["dashboard\web", "dashboard", "defaults"]
@@ -188,7 +212,11 @@ CopyToHome(from, home) {
         try FileDelete(home "\" name ".old")
     ; The list is what Remove Hollrback is allowed to delete.
     try FileDelete(home "\hollrback-files.txt")
-    FileAppend(list, home "\hollrback-files.txt", "UTF-8")
+    try FileAppend(list, home "\hollrback-files.txt", "UTF-8")
+    catch as err {
+        err.Message .= " (failed at: writing the file list; Windows error " A_LastError "; path: " home "\hollrback-files.txt)"
+        throw err
+    }
 }
 
 ; The Windows command that deletes a copy: the listed files, then folders only if they are empty.
