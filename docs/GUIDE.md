@@ -13,7 +13,7 @@ If you run AI models on your own computer, you know the feeling. A local model h
 
 On a 16 GB machine, an always-on app that stays loaded is a real cost. That's room for more of the model on the fast side, or a longer conversation it can keep in mind. Add a browser, an editor and a chat app, and those "small" background apps start deciding which model you can run.
 
-Hollrback stays out of the way. It waits at about 14 MB (about 22 MB after you have dictated), and its dashboard only exists while it's open. Close it, and that memory goes straight back to your model.
+Hollrback stays out of the way. It waits at about 23 MB with the dashboard closed, and its dashboard only exists while it's open. Close it, and that memory goes straight back to your model.
 
 
 **What else you get:**
@@ -24,7 +24,7 @@ Hollrback stays out of the way. It waits at about 14 MB (about 22 MB after you h
 - **Light by design.** The dashboard runs only while it's open and closes completely, leaving nothing behind in memory.
 - **Make it yours.** Your own spellings, word swaps and writing styles per app.
 
-How the figure was measured: the working set of `Hollrback.exe` with the dashboard closed, on one Windows 10 PC, December 2026: 13.6 MB half a minute after start and 21.9 MB after a dictation (private memory 5.5 and 7.6 MB). Check yours: open Task Manager and look for Hollrback.
+How the figure was measured: the working set of `Hollrback.exe` from the release zip (2.0), run from a temporary folder on one Windows 10 PC, 1 January 2027, dashboard never opened: 22.9 MB after about 95 seconds (private memory 9.8 MB). It is the only Hollrback process; the WebView2 processes that appeared belonged to another app. Check yours: open Task Manager and look for Hollrback.
 
 ## Install, update, remove
 

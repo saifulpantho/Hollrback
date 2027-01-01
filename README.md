@@ -7,7 +7,20 @@ Dictate in English and get clean text, on Windows. Free, open source (GPL-3.0). 
 - Hold your talk key, speak, and let go. Your words are cleaned up and typed into the window you were using.
 - Works in any Windows app. No account or sign-up.
 - Bring your own AI key (some services have free allowances), or use Windows voice typing with no key at all.
-- Light on memory: it uses about 14 MB while it waits.
+- Light on memory: it uses about 23 MB while it waits (dashboard closed).
+
+## Why Hollrback
+
+- Tiny: a 1.3 MB download, 23 MB of memory while waiting (dashboard closed).
+- Free and open source. No account, no subscription.
+- Your choice: your own AI key, a local AI model, or Windows voice typing with no key.
+- Keeps your recording for Try again if speech fails.
+- History, writing styles and your own words in one dashboard.
+
+## Good to know
+
+- Windows only.
+- An AI service you connect may charge you.
 
 ## Download and run
 
