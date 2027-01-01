@@ -167,8 +167,6 @@ StartApp() {
 }
 
 ; Leave when another copy is already running; a copy that is closing gets a few seconds to finish.
-
-; Leave when another copy is already running; a copy that is closing gets a few seconds to finish.
 OnlyOneCopy() {
     mutex := DllCall("CreateMutexW", "Ptr", 0, "Int", 0, "Str", "Local\HollrbackApp", "Ptr")
     state := DllCall("WaitForSingleObject", "Ptr", mutex, "UInt", 6000, "UInt")
@@ -219,11 +217,10 @@ TranscribeFile(wavPath) {
     section := config.sections.Has("speech") ? config.sections["speech"] : Map()
     ; Listen with another service when one is named in [speech] Service.
     service := StrLower(Trim(GetIniValue(section, "service", "")))
-    ; A listening service that no longer exists must not quietly be swapped for Google.
-    if (service != "" && service != "google" && !config.sections.Has(service))
-        return {ok: false, text: "", error: "Your listening service is missing. Choose one under AI and keys."}
-    if (service != "" && service != "google" && config.sections.Has(service) && !CanListen(service, config.sections[service]))
-        return {ok: false, text: "", error: "This service can't listen. Choose another under AI and keys."}
+    ; A missing service, or one that cannot listen, is reported and never swapped for Google.
+    problem := SpeechServiceProblem()
+    if (problem != "")
+        return {ok: false, text: "", error: problem}
     ; A newly chosen service has no listening model until one is picked.
     if (service != "" && service != "google" && config.sections.Has(service) && Trim(GetIniValue(section, "servicemodel", "")) == "")
         return {ok: false, text: "", error: "Pick a listening model under AI and keys."}
@@ -260,6 +257,21 @@ TranscribeGemini(url, models, apiKey, instruction, audioPath) {
             Sleep(1500)
     }
     return result
+}
+
+; Why the chosen listening service cannot be used at all (removed, switched off or unable to listen), or "".
+SpeechServiceProblem() {
+    config := LoadAppConfig()
+    section := config.sections.Has("speech") ? config.sections["speech"] : Map()
+    service := StrLower(Trim(GetIniValue(section, "service", "")))
+    ; Google is the built-in choice and can always listen.
+    if (service == "" || service == "google")
+        return ""
+    if (!config.sections.Has(service))
+        return "Your listening service is missing. Choose one under AI and keys."
+    if (!CanListen(service, config.sections[service]))
+        return "This service can't listen. Choose another under AI and keys."
+    return ""
 }
 
 ; True when cloud dictation has no key to listen with, so there is no point recording.

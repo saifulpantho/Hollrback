@@ -202,8 +202,12 @@ BookRemoveRec(time, before) {
     }
     if (index = 0)
         return false
+    newest := index = lines.Length
     lines.RemoveAt(index)
     BookWriteLines('data\history.jsonl', lines)
+    ; Deleting the newest dictation also makes the running app forget it, so Copy last cannot bring it back.
+    if newest
+        NotifyApp(3)
     return true
 }
 ; Remove the dictation named by TIME|BEFORE: only the rewrite holds the lock, then send the list again.

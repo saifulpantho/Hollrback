@@ -276,7 +276,6 @@ AiFindLocal() {
         }
     }
 }
-; Put one card of the page back to its defaults.
 ; Put one card of the page back to its defaults; a card never points at Google without a saved key.
 AiResetCard(card) {
     ; Tidying uses Google only when a Google key is saved; otherwise the chosen service is kept.

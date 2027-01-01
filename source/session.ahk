@@ -40,7 +40,7 @@ SessionInit() {
     ; Register Escape disabled because it is enabled only while recording; it works with Ctrl held too.
     Hotkey("*Esc", session_EscPressed, "Off")
     ; The floating button shows the same menu as the tray icon.
-    ButtonInit(SessionToggle, A_TrayMenu)
+    ButtonInit(SessionToggle)
     sessionInitialized := true
 }
 
@@ -591,6 +591,13 @@ session_StartRecording(origin) {
     ; Never start unless the state machine is idle.
     if (sessionPhase != "idle")
         return false
+    ; A listening service that cannot be used is named before anything is recorded.
+    problem := SpeechServiceProblem()
+    if (problem != "") {
+        ButtonSetState("error")
+        BubbleShow("note", true, problem)
+        return false
+    }
     ; Without a key there is nothing to send to, so say what to do instead of recording.
     if (SpeechKeyMissing()) {
         ButtonSetState("error")

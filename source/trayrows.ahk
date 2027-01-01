@@ -30,7 +30,7 @@ TrayDraw(c, rows, hover, state, dark) {
     ; Title and hint, then the status pill on the right.
     c.Text("Hollrback", 84, 30, 150, 20, 15, true, 0xFF14302E, 0)
     c.Text(StrUpper(SubStr(state.hint, 1, 1)) SubStr(state.hint, 2), 84, 54, 200, 18, 12, false, 0xFF14302E, 0)
-    TrayDrawStatus(c, state, 312, 41, dark)
+    TrayDrawStatus(c, state, 312, 41)
 
     ; One row at a time: hover wash, divider, icon or check, label, right text, switch.
     rowCount := rows.Length
@@ -64,7 +64,7 @@ TrayDraw(c, rows, hover, state, dark) {
 }
 
 ; Draws the status pill: translucent track, white dot and the status text.
-TrayDrawStatus(c, state, rightX, midY, dark) {
+TrayDrawStatus(c, state, rightX, midY) {
     status := state.status
     textW := c.TextWidth(status, 11, false)
     pillW := 8 + 6 + 5 + textW + 9

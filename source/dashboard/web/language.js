@@ -47,7 +47,8 @@
     lang.others.forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "btn ghost small"; b.textContent = name + " ×";
-      b.setAttribute("aria-label", "Remove " + name); b.dataset.remove = name;
+      // The chip's own marker: app.js treats anything marked data-remove as Remove Hollrback.
+      b.setAttribute("aria-label", "Remove " + name); b.dataset.droplang = name;
       chips.appendChild(b);
     });
     var extra = lang.others.length > 0 || adding;
@@ -76,7 +77,8 @@
     var box = t.closest(".picker");
     if (t.classList.contains("pickfield")) open(box.id, box.querySelector(".pickbox").hidden);
     else if (t.dataset.name) { post("lang|" + (box.id === "mainpick" ? "main" : "add") + "|" + t.dataset.name); adding = false; open("", false); }
-    else if (t.dataset.remove) post("lang|del|" + t.dataset.remove);
+    // A language chip takes that language off the list.
+    else if (t.dataset.droplang) post("lang|del|" + t.dataset.droplang);
     else if (t.id === "showadd") { adding = true; render(); open("addpick", true); }
     else if (t.id === "langreset") { adding = false; post("lang|reset"); }
     else if (t.dataset.writing) post("lang|writing|" + t.dataset.writing);

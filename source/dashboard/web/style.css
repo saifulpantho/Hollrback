@@ -187,6 +187,8 @@ body.dark #s-general .tint-rose{background:#33202A}
 /* The Language section: pickers, chips and the three ways of writing. */
 .langline{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:0 0 12px}
 .langline>b{line-height:42px}
+/* Keeps the "Add a language" line out of sight until it is asked for. */
+.langline[hidden]{display:none}
 .picker{flex:0 1 320px;min-width:220px}
 .pickfield{display:flex;width:100%;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);padding:8px 12px;min-height:42px;text-align:left}
 .pickbox{margin-top:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px}

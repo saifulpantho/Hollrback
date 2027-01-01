@@ -73,7 +73,9 @@ FlacGuid(text) {
 ; Run the encoder in a helper program that exits straight away, so this app's memory does not grow.
 MakeFlac(wavPath, flacPath) {
     try FileDelete(flacPath)
-    command := A_IsCompiled ? '"' A_ScriptDir '\dashboard\HollrbackDashboard.exe"' : '"' A_AhkPath '" "' A_ScriptDir '\dashboard\dashboard.ahk"'
+    ; The helper is the dashboard program; when the dashboard itself asks (setup mic test), it is in this very folder.
+    folder := DirExist(A_ScriptDir "\dashboard") ? A_ScriptDir "\dashboard" : A_ScriptDir
+    command := A_IsCompiled ? '"' folder '\HollrbackDashboard.exe"' : '"' A_AhkPath '" "' folder '\dashboard.ahk"'
     command .= ' --flac "' wavPath '" "' flacPath '"'
     ; Start it without the "working" mouse pointer.
     startup := Buffer(104, 0), process := Buffer(24, 0)

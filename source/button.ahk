@@ -2,7 +2,7 @@
 ; Create the floating dictation button window and keep its position.
 
 ; Create the layered button window once and hand it to the drawing library.
-ButtonInit(onClick, contextMenu) {
+ButtonInit(onClick) {
     global btnGui, btnCallback, btnState, btnSizePx, btnOpacity
     global btnPillX, btnPillY, btnPillPx, btnShown, btnDragging, btnDragMoved
     global btnDragStartCursorX, btnDragStartCursorY, btnDragOffsetX, btnDragOffsetY
@@ -13,8 +13,7 @@ ButtonInit(onClick, contextMenu) {
         return
     }
 
-    ; The contextMenu argument is ignored on purpose; right clicks open the tray menu.
-    ; Store the click callback and start from the ready look.
+    ; Store the click callback and start from the ready look; right clicks open the tray menu.
     btnCallback := onClick
     btnState := "ready"
     btnSizePx := 36
