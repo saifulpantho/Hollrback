@@ -1,6 +1,6 @@
 # Hollrback
 
-Dictate in English and get clean text, on Windows. Hollrback works in English only. Author: Saiful Pantho
+Dictate and get clean text, on Windows. Add your language in Settings; how well it works depends on the AI you choose. Author: Saiful Pantho
 (Project folder: HollrBack.)
 
 ## Why Hollrback exists
@@ -72,7 +72,7 @@ Open it from the menu or by double-clicking the tray icon. In the tray menu, the
 - **Settings > AI and keys:** which service listens and which one tidies, a backup service, keys, and adding a service. Only services that can listen are offered for listening. A saved key shows its last four characters, with Show (it hides again after 30 seconds), Replace and Remove. Keys in use are listed first. The page shows only services you have added; Remove takes away a service and its key. Click a name to change it. With no service added, Windows voice typing still pastes your words as you said them. The backup service has its own model box, and it can be the same service with a different model. To use a model on your own PC, pick "Local model on this PC" under Add a service; if one is already running, the page offers to add it. Removing the Google key also stops Google listening.
 
 ## Limits
-- English only.
+- Languages are chosen in Settings. How well they work depends on the AI you choose.
 - Only one copy of Hollrback runs at a time.
 - A company proxy set in Windows is used; a proxy set up by a script (PAC file) is not.
 - The tray menu is drawn by Hollrback, so screen readers do not read it. The dashboard is an ordinary web page.

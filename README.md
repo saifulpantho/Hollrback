@@ -2,14 +2,7 @@
 
 Click the button or hold your talk key, speak, and clean text appears where you're typing.
 
-Dictate in English and get clean text, on Windows. Free, open source (GPL-3.0). Made by Saiful Pantho.
-
-## What it does
-
-- Hold your talk key, speak, and let go. Your words are cleaned up and typed into the window you were using.
-- Works in any Windows app. No account or sign-up.
-- Bring your own AI key (some services have free allowances), or use Windows voice typing with no key at all.
-- Light on memory: it uses about 23 MB while it waits (dashboard closed).
+Free and open source (GPL-3.0). Made by Saiful Pantho.
 
 ## Why Hollrback
 
@@ -23,37 +16,31 @@ Dictate in English and get clean text, on Windows. Free, open source (GPL-3.0). 
 
 - Windows only.
 - If you connect a paid AI service, it may charge you.
+- Add your language in Settings. How well it works depends on the AI you choose.
 
-## Download and run
+## Install
 
-1. Open the Releases page of this repository and download `hollrback-v2.0.zip`.
-2. Right-click the zip file and choose **Extract All**.
-3. Open the `Hollrback` folder and double-click **Hollrback.exe**.
-4. Windows may say "Windows protected your PC", because the app is not code-signed. Click **More info**, then **Run anyway**.
-5. The first screen asks a few questions: start with Windows, desktop icons, and where to keep the app. The short walkthrough then asks how you want to dictate and which key to use. You can change everything later in the dashboard.
+1. Open the releases page: https://github.com/Saifulpantho/Hollrback/releases
+2. Download the latest zip (the file whose name starts with hollrback). Do not choose "Source code".
+3. Right-click the zip, choose Extract All, and open the Hollrback folder.
+4. Double-click Hollrback.exe. Windows may say "Windows protected your PC", because the app is not code-signed: click More info, then Run anyway.
 
-## Which folder is what
+## Three ways to dictate
 
-| Folder or file | What it is |
-|---|---|
-| `Hollrback.exe` | The app. It sits in the tray and shows a small button on screen. |
-| `dashboard\` | The settings window. Open it from the tray menu. |
-| `defaults\` | Clean default settings and writing styles that ship with the app. |
+The short walkthrough on first run offers Windows voice typing or an online AI service. A model on your own PC is added in Settings, under AI and keys.
 
-## Where your things are
+- **Windows voice typing:** uses the voice typing built into Windows. No AI key is needed. Unless you set up a tidying AI, your words are pasted as you say them.
+- **An online AI service:** add a key from a provider you choose. Your voice goes to that service.
+- **A model on your own PC:** for example LM Studio. Nothing leaves your PC when it does the listening.
 
-- Settings, spellings and writing styles: `%APPDATA%\Hollrback` (paste this into File Explorer's address bar).
-- History, recordings and totals: `%LOCALAPPDATA%\Hollrback` (this PC only).
-- Your AI keys: Windows Credential Manager, not a text file.
+## Privacy
 
-Do not share these folders. They can hold your words.
+Your voice goes only to the listening service you choose. A model on your own PC keeps it on your PC. Windows voice typing is handled by Windows itself. Settings and history are saved in your Windows account on this PC, and your AI keys are kept in Windows Credential Manager, not in a file.
 
-## For developers
+## More
 
-- The code is in `source\`. Run `source\Hollrback.ahk` with AutoHotkey v2.
-- To build the zip by hand, follow `docs\BUILD.md`.
-- `docs\GUIDE.md` has the full guide: every feature, the settings, the folder layout and how to test a change.
+The full guide, with the folders, settings and how to build the app, is in [docs\GUIDE.md](docs/GUIDE.md).
 
 ## Licence and credit
 
-Free software under the GNU General Public License, version 3 (see `LICENSE`). Under section 7(b) of that licence, every copy and changed version must keep the notice "Made by Saiful Pantho, https://github.com/Saifulpantho" visible, in `NOTICE.md` and in the app's About screen. Other people's parts are listed in `THIRD-PARTY-NOTICES.txt`.
+Hollrback is free software under the GNU General Public License, version 3 (see LICENSE). Under section 7(b) of that licence, every copy and changed version must keep the notice "Made by Saiful Pantho, https://github.com/Saifulpantho" visible, in NOTICE.md and in the app's About screen. Other people's parts are listed in THIRD-PARTY-NOTICES.txt.
