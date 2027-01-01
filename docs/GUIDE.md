@@ -40,7 +40,7 @@ The first screen asks three things:
 
 **Next** starts a short walkthrough: how Hollrback should hear you (Windows voice typing or an online AI service), which service and key, how to tidy your words (a model on this PC, an online service, or no cleanup), and a practice box. Everything can be changed later in the dashboard. Closing the walkthrough early leaves the app running.
 
-**Updating:** once a week Hollrback asks GitHub whether there is a newer version (switch: Settings > General > About > **Check every week**). If there is one, a small notice appears once for that version. **Update now** downloads it, checks it against GitHub's fingerprint, installs it over the running copy and starts it; your settings stay. **What's new** opens the release page. **Check for updates** looks at once. To update by hand, unzip the new version and open it, then press Finish on the first screen; the running app and an open dashboard are closed for you.
+**Updating:** once a week Hollrback asks GitHub whether there is a newer version (switch: Settings > General > About > **Check every week**). If there is one, a small notice appears once for that version. **Update now** downloads it, checks it against GitHub's fingerprint, installs it over the running copy and starts it; your settings stay. **What's new** opens the release page. **Check for updates** looks at once, and when there is a newer version it shows **Update now** on the same card. To update by hand, unzip the new version and open it, then press Finish on the first screen; the running app and an open dashboard are closed for you.
 
 **Removing:** open the dashboard > Settings > Remove Hollrback. Your settings, words, history and saved keys are kept unless you switch on **Also delete my data**.
 

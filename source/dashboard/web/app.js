@@ -74,6 +74,7 @@ document.addEventListener("click", function (e) {
   if (t.hasAttribute("data-remove")) { post("remove|" + (document.getElementById("wipe").checked ? "1" : "0")); return; } // Remove Hollrback.
   if (t.hasAttribute("data-site")) { post("site"); return; } // The website on the About card.
   if (t.hasAttribute("data-update")) { showUpdate("Checking...", false); post("update"); return; } // Check for updates.
+  if (t.hasAttribute("data-installupdate")) { post("installupdate"); return; } // Install the newer version.
   if (t.hasAttribute("data-getupdate")) { post("getupdate"); return; } // Open the download page.
   var group = t.closest("[data-key]"); // Choice buttons inside a group with a settings key.
   if (!t.dataset.value || !group) return;
@@ -90,10 +91,13 @@ document.addEventListener("change", function (e) {
   else if (el.tagName === "SELECT") post("set|" + el.dataset.key + "|" + el.value); // Drop down lists.
 });
 
-// The update line on the About card, with the download button only when there is something newer.
-function showUpdate(text, newer) {
+// The update line on the About card: buttons only when there is something newer, Update now first when it can install.
+function showUpdate(text, newer, install) {
   document.getElementById("updatetext").textContent = text;
-  document.getElementById("getupdate").hidden = !newer;
+  document.getElementById("installupdate").hidden = !install;
+  var page = document.getElementById("getupdate");
+  page.hidden = !newer;
+  page.classList.toggle("ghost", install === true);
 }
 
 // Messages from the program arrive here as an object.
@@ -106,7 +110,7 @@ if (window.chrome && window.chrome.webview) window.chrome.webview.addEventListen
     if (version && data.version) version.textContent = data.version;
   }
   else if (data.type === "toast") toast(data.text || "");
-  else if (data.type === "update") showUpdate(data.text || "", data.newer === true);
+  else if (data.type === "update") showUpdate(data.text || "", data.newer === true, data.install === true);
   else if (data.type === "open") { var tab = document.querySelector('[data-t="' + data.tab + '"]'); if (tab) tab.click(); } // Jump to a settings group.
 });
 

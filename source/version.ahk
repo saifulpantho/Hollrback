@@ -19,6 +19,11 @@ AppVersionText() {
     return "2.0"
 }
 
+; True when this copy can install the release itself: the built app, with a download it can check.
+ReleaseInstallable(release) {
+    return A_IsCompiled && release.zipUrl != "" && release.digest != ""
+}
+
 ; Ask GitHub for the newest release: status is the web answer (0 = not reached); version and zip details when found.
 LatestRelease() {
     found := {status: 0, version: "", zipUrl: "", size: 0, digest: ""}

@@ -356,7 +356,7 @@ IniDropLines(section, key, lines) {
     return changed
 }
 
-; Tell the running app something changed: 0 = settings, 1 = flash the floating button.
+; Tell the running app something changed or is wanted: 0 = settings, 1 = flash the floating button, 4 = update now.
 NotifyApp(what) {
     DllCall("PostMessageW", "Ptr", 0xFFFF, "UInt", AppMessage(), "Ptr", what, "Ptr", 0)
 }

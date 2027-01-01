@@ -222,6 +222,10 @@ WebMessageReceived(sender, args) {
         SetTimer(CheckForUpdates, -10)
         return
     }
+    if text = 'installupdate' {
+        InstallUpdate()
+        return
+    }
     if text = 'getupdate' {
         try Run('https://github.com/' AppRepo() '/releases/latest')
         return
@@ -242,14 +246,32 @@ CheckForUpdates() {
     else if (release.version = '')
         SendUpdate('GitHub could not be checked just now. Please try again later.')
     else if (VerCompare(release.version, AppVersionText()) > 0)
-        SendUpdate('Version ' release.version ' is available.', true)
+        SendUpdate('Version ' release.version ' is available.', true, ReleaseInstallable(release))
     else
         SendUpdate('You have the newest version.')
 }
 
-; Show the result of the update check on the About card.
-SendUpdate(text, newer := false) {
-    core.PostWebMessageAsJson('{"type":"update","text":"' AiJsonEscape(text) '","newer":' (newer ? 'true' : 'false') '}')
+; Show the result of the update check on the About card, with the buttons that fit it.
+SendUpdate(text, newer := false, install := false) {
+    core.PostWebMessageAsJson('{"type":"update","text":"' AiJsonEscape(text) '","newer":' (newer ? 'true' : 'false') ',"install":' (install ? 'true' : 'false') '}')
+}
+
+; Ask the running app to install the newer version; it shows its own progress window.
+InstallUpdate() {
+    if (!AppRunning()) {
+        SendUpdate('Hollrback is not running. Start it, then press Update now.', true, true)
+        return
+    }
+    NotifyApp(4)
+    SendUpdate('Updating. Watch the small window in the corner of your screen.')
+}
+
+; True when the main app is open, known by the lock it holds while it runs.
+AppRunning() {
+    handle := DllCall('OpenMutexW', 'UInt', 0x100000, 'Int', 0, 'Str', 'Local\HollrbackApp', 'Ptr')
+    if handle
+        DllCall('CloseHandle', 'Ptr', handle)
+    return handle != 0
 }
 
 ; Write the chosen look to the settings, only when it has changed.

@@ -1,5 +1,5 @@
 ; Built by Saiful Pantho
-; The weekly look for a newer version, its notice, and installing it when the user presses the button.
+; The weekly look for a newer version, its notice, and installing it when the user presses Update now.
 
 ; Look a minute after start, then every few hours whether a week has passed.
 UpdateInit() {
@@ -45,9 +45,14 @@ UpdateTick() {
     UpdateNotice(release)
 }
 
-; A small window in the corner that does not take the keyboard away.
-UpdateNotice(release) {
+; A small window in the corner that does not take the keyboard away; startNow begins the download at once.
+UpdateNotice(release, startNow := false) {
     static window := ""
+    ; An update already under way keeps its own window.
+    if (UpdateBusy()) {
+        try window.Show("NoActivate")
+        return
+    }
     if IsObject(window)
         window.Destroy()
     window := Gui("+AlwaysOnTop -MinimizeBox -MaximizeBox", "Hollrback update")
@@ -58,9 +63,10 @@ UpdateNotice(release) {
     window.AddText("w340", "Hollrback " release.version " is ready.`nYour settings stay as they are.")
     status := window.AddText("w340 r2", "Nothing is downloaded until you press Update now.")
     ; Only the built app can replace itself, and only with a download that can be checked.
-    if (A_IsCompiled && release.zipUrl != "" && release.digest != "") {
+    canInstall := ReleaseInstallable(release)
+    if (canInstall) {
         update := window.AddButton("w140 h30 Default", "Update now")
-        update.OnEvent("Click", (*) => (update.Enabled := false, status.Value := "Downloading...", SetTimer(() => UpdateNow(release, status, update), -50)))
+        update.OnEvent("Click", (*) => UpdateStart(release, status, update))
         news := window.AddButton("x+20 w140 h30", "What's new")
     } else {
         news := window.AddButton("w140 h30 Default", "What's new")
@@ -71,6 +77,25 @@ UpdateNotice(release) {
     WinGetPos(, , &width, &height, window.Hwnd)
     MonitorGetWorkArea(MonitorGetPrimary(), , , &right, &bottom)
     window.Show("NoActivate x" (right - width - 16) " y" (bottom - height - 16))
+    ; Update now was already pressed in the dashboard, so no second press is asked for.
+    if (startNow && canInstall)
+        UpdateStart(release, status, update)
+}
+
+; True while a download or install is under way, so a second press does not restart it.
+UpdateBusy(change := "") {
+    static busy := false
+    if (change != "")
+        busy := change
+    return busy
+}
+
+; Begin the download; the notice's button and the dashboard's Update now both come here.
+UpdateStart(release, status, button) {
+    UpdateBusy(true)
+    button.Enabled := false
+    status.Value := "Downloading..."
+    SetTimer(() => UpdateNow(release, status, button), -50)
 }
 
 ; Download the new zip, check it, unpack it and hand over to the new program.
@@ -94,6 +119,7 @@ UpdateNow(release, status, button) {
             throw Error("The download does not hold the program.")
         UpdateHandOver(folder, program, status)
     } catch as err {
+        UpdateBusy(false)
         try DirDelete(folder, true)
         LogErrorLine("Update failed: " err.Message)
         try {
@@ -115,6 +141,7 @@ UpdateHandOver(folder, program, status) {
         Run('"' program '" --update "' A_ScriptDir '"', folder "\app")
         ExitApp()
     } catch as err {
+        UpdateBusy(false)
         LogErrorLine("Update failed: " err.Message)
         try status.Value := "The update did not work. Nothing was changed."
     }
@@ -126,11 +153,11 @@ UpdateWaiting() {
     return version != "" && VerCompare(version, AppVersionText()) > 0 ? version : ""
 }
 
-; Bring the update notice back when it is picked in the tray menu.
-UpdateOffer() {
+; Bring the update notice back from the tray menu, or install at once for the dashboard's Update now.
+UpdateOffer(startNow := false) {
     release := LatestRelease()
     if (release.version != "" && VerCompare(release.version, AppVersionText()) > 0)
-        UpdateNotice(release)
+        UpdateNotice(release, startNow)
     else
         BubbleShow("note", true, "Could not check for the update. Try again")
 }

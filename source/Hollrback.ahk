@@ -216,7 +216,7 @@ OnlyOneCopy() {
     ExitApp()
 }
 
-; The dashboard says the settings changed, or asks for the button to flash.
+; The dashboard says the settings changed, or asks for the button to flash or for the update.
 OnAppMessage(what, *) {
     global gLastText
     ; The dashboard asks for the button to flash, or says the history was cleared.
@@ -224,6 +224,9 @@ OnAppMessage(what, *) {
         SetTimer(ButtonFlash, -10)
     else if (what = 3)
         gLastText := ""
+    ; Update now was pressed on the dashboard's About card.
+    else if (what = 4)
+        SetTimer(UpdateOffer.Bind(true), -10)
     else
         SetTimer(ReadSettingsSoon, -200)
 }
