@@ -31,7 +31,7 @@ The short walkthrough on first run offers Windows voice typing or an online AI s
 
 - **Windows voice typing:** uses the voice typing built into Windows. No AI key is needed. Unless you set up a tidying AI, your words are pasted as you say them.
 - **An online AI service:** add a key from a provider you choose. Your voice goes to that service.
-- **A model on your own PC:** for example LM Studio. Nothing leaves your PC when it does the listening.
+- **A model on your own PC:** for example LM Studio. Your voice stays on your PC when it does the listening. If an online AI tidies your words, the text is sent to that service.
 
 ## Privacy
 
