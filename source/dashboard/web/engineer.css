@@ -1,0 +1,146 @@
+/* Built by Saiful Pantho */
+/* Look for the Writing styles page: style cards, try it, builder, versions and app rows.
+   The .presets and .preset rules are also used by the General and AI pages. */
+
+/* Preset cards sit three across, then two, then one on narrow screens. */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.presets{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.presets{grid-template-columns:1fr}}
+
+/* One preset card: emoji, name, small note, and a small lift on hover. */
+.preset{border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--card);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.preset:hover{transform:translateY(-2px)}
+/* The chosen preset gets a mango border and a soft glow. */
+.preset.on{border-color:var(--mango);box-shadow:0 6px 18px #FF8A0022}
+.preset .e{font-size:19px}
+.preset b{display:block;margin:6px 0 2px}
+.preset small{color:var(--muted)}
+
+/* Try it card: rough text on the left, result on the right. */
+.try{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.try{grid-template-columns:1fr}}
+/* The result box sits in soft teal and fades while tidying. */
+.out{min-height:90px;border-radius:12px;padding:10px 12px;background:var(--teal-soft);white-space:pre-wrap;transition:opacity .3s}
+.out.wait{opacity:.4}
+
+/* Builder rows: label on the left, switch or segment on the right. */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px}
+@media(max-width:700px){.builder{grid-template-columns:1fr}}
+.builder small{color:var(--muted)}
+
+/* Tone, length and format choices as a row of pill buttons. */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
+/* Dark ink on mango keeps the contrast high in light and dark. */
+.seg button.on{background:var(--mango);color:var(--ink);border-color:var(--mango);font-weight:600}
+
+/* Advanced instructions block. */
+details summary{cursor:pointer;color:var(--mango-deep);font-weight:600;margin-top:12px}
+body.dark details summary{color:#FFB45C}
+
+/* Version rows: date, note and a restore button. */
+.ver{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ver:first-child{border-top:0}
+.ver .when{color:var(--muted);font-size:13px;width:120px}
+.ver .what{flex:1}
+
+/* Edit a preset: the picker on its own row, a full width text box, then room before the older versions. */
+.edit-pick{display:flex;align-items:center;gap:10px;font-weight:600}
+.edit-pick select{flex:0 1 320px;font-weight:400}
+.edit-text{display:block;width:100%;box-sizing:border-box;margin-top:10px;resize:vertical}
+.edit-pick select,.edit-text{border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);padding:8px 12px}
+h2.older{margin-top:26px}
+
+/* Open-apps drop-down: same colours as the other boxes, so it reads well in light and dark mode. */
+.app-pick{border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);padding:8px 12px;max-width:260px}
+
+/* Small chip that shows the preset in use under the try box. */
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--mango);color:var(--ink);font-size:13px;font-weight:600}
+
+/* One soft colour for each part of the page; light first, dark below. */
+#prompt{--muted:#4f6360}
+#prompt .ws.styles{background:#FFF3E0;border-color:#FF8A0040}
+#prompt .ws.tryit{background:#E9F5F3;border-color:#1E948640}
+#prompt .ws.builder-card{background:#F2EEFB;border-color:#6B53C240}
+#prompt .ws.edit-card{background:#EAF2FB;border-color:#2F6FB540}
+#prompt .ws.apps-card{background:#FCEEEF;border-color:#D43A4A38}
+body.dark #prompt{--muted:#b7c9c5}
+body.dark #prompt .ws.styles{background:#2A2413}
+body.dark #prompt .ws.tryit{background:#10302F}
+body.dark #prompt .ws.builder-card{background:#1F2140}
+body.dark #prompt .ws.edit-card{background:#122A3C}
+body.dark #prompt .ws.apps-card{background:#33202A}
+
+/* Text boxes and lists look the same everywhere on this page. */
+#prompt input[type=text],#prompt textarea,#prompt select{border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);padding:8px 12px;min-height:40px}
+#prompt textarea{width:100%}
+#prompt input:focus-visible,#prompt textarea:focus-visible,#prompt select:focus-visible,#prompt .fold-head:focus-visible{outline:2px solid var(--mango-deep);outline-offset:2px}
+#prompt .out{background:var(--field);border:1px solid var(--line)}
+
+/* Styles card: heading and search on one line. */
+#prompt .styles-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+#prompt .search{width:230px;border-radius:999px}
+/* Category tabs; the dashed one adds a category. */
+.ws-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ws-tabs .tab{min-height:38px;border-radius:999px;padding:0 16px;border:1px solid var(--line);background:var(--card);transition:background .2s,transform .12s}
+.ws-tabs .tab.on{background:var(--mango);border-color:var(--mango);color:var(--ink);font-weight:600}
+.ws-tabs .tab.new{background:none;border:1px dashed var(--muted)}
+.ws-tabs .tab:active{transform:scale(.97)}
+.cat-form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;animation:ws-in .25s var(--ease)}
+.cat-form[hidden]{display:none}
+
+/* The card area keeps one height and scrolls inside, so nothing below moves when the tab changes. */
+.gallery{height:300px;overflow-y:auto;padding:4px 6px 4px 2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tiles.swap{animation:ws-in .3s var(--ease)}
+.tiles .none{grid-column:1/-1}
+.tile{position:relative;border:2px solid var(--line);border-radius:16px;background:var(--card);transition:transform .18s ease,box-shadow .18s ease,border-color .25s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0000001f}
+.tile.on{border-color:var(--mango);box-shadow:0 6px 18px #FF8A0033}
+.tile .use{display:block;width:100%;height:100%;border:0;background:none;text-align:left;padding:14px;border-radius:14px}
+.tile .e{display:block;font-size:19px}
+.tile b{display:block;margin:6px 0 2px;padding-right:8px}
+.tile small{color:var(--muted)}
+.tile .star{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;border-radius:50%;font-size:20px;color:#B35F00}
+body.dark .tile .star{color:#FFB45C}
+
+/* Accordion heading: title and hint on the left, arrow on the right. */
+.fold-head{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;border-radius:10px;min-height:44px}
+.fold-head b{display:block;font-size:14px}
+.fold-head small{color:var(--muted);font-size:13px}
+.fold-head .chev{font-size:24px;line-height:1;transition:transform .3s ease}
+.ws.open .fold-head .chev{transform:rotate(180deg)}
+/* The body slides from no height to its own height; while closed it cannot be reached by keyboard. */
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility .35s}
+.fold>div{overflow:hidden;min-height:0}
+.ws.open .fold{grid-template-rows:1fr;visibility:visible}
+.fold-body{padding:14px 3px 3px}
+#prompt .under{display:flex;align-items:center;gap:8px}
+#prompt .under.move{margin-top:10px}
+/* Rename and Remove for the user's own category, at the top of its cards. */
+.cat-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cat-bar[hidden]{display:none}
+/* Dragging a card: the one lifted fades, and where it can land is marked. */
+.tile[draggable=true]{cursor:grab}
+.tile.dragging{opacity:.45}
+.tile.over,.ws-tabs .tab.over{outline:3px dashed var(--mango-deep);outline-offset:2px}
+/* Two results side by side while comparing. */
+.results{display:flex;flex-wrap:wrap;gap:12px;min-width:0}
+.results>div{flex:1 1 180px;min-width:0;display:flex;flex-direction:column}
+.results>div[hidden],.cap[hidden]{display:none}
+.results .out{flex:1}
+#prompt .cap{margin:0 0 4px;font-weight:600}
+
+/* Cards rise in one after another when the page opens. */
+#prompt.on .ws{animation:ws-in .45s var(--ease) both}
+#prompt.on .ws.tryit{animation-delay:.05s}
+#prompt.on .ws.builder-card{animation-delay:.1s}
+#prompt.on .ws.edit-card{animation-delay:.15s}
+#prompt.on .ws.apps-card{animation-delay:.2s}
+@keyframes ws-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* No movement for people who ask Windows for less of it. */
+@media(prefers-reduced-motion:reduce){#prompt,#prompt *{animation:none!important;transition:none!important}}
+
+/* The search box with Import and Export above it, at the top of the Styles card. */
+.styles-tools{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.styles-files{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}

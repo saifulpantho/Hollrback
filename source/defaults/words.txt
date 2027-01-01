@@ -1,0 +1,1 @@
+# One spelling or correction per line. Lines starting with # are ignored.

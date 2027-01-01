@@ -1,0 +1,70 @@
+/* Built by Saiful Pantho */
+/* The marker look from the design mockup, laid over the other stylesheets: its fonts, thick hand-drawn
+   borders, the mockup's dark colours, and nothing that jumps under the pointer. */
+
+/* Windows' own fonts (Segoe UI Variable, or Segoe UI on Windows 10): text 400, buttons and labels 500, headings 600. */
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:14px;font-variant-numeric:lining-nums}
+h1,h2,h3,b,strong,th,.brand,.walk-brand,.rankname,.stat .big{font-weight:600}
+h1,h2,h3,.brand,.walk-brand,.rankname,.stat .big{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button,.btn,.nav,label{font-weight:500}
+
+/* The mockup's dark colours. */
+body.dark{--bg:#0F1B1A;--card:#172726;--text:#F4ECDC;--muted:#A9BDB9;--line:#f4ecdc26;--field:#0F1B1A;--side:#172726;--mango-soft:#3B2A12}
+body{--shadow:#14302e26}
+body.dark{--shadow:#00000080}
+
+/* Cards and the side bar: thick outline, uneven corners, a flat shadow. */
+.card,.walk-card,.item,.idea{border:3px solid var(--ink-line)!important}
+.card,.walk-card{border-radius:22px 28px 20px 30px/28px 20px 30px 22px;box-shadow:5px 6px 0 var(--line)}
+.side{border-right:3px solid var(--ink-line)}
+#home .shelfitem{border:0!important}
+
+/* Buttons, boxes, switches of choice and picks share the hand-drawn outline. */
+.btn,.walk-back,.walk-test,.walk-link,.walk-next,.how{border:2.5px solid var(--ink-line)!important;box-shadow:3px 3px 0 var(--shadow)}
+input[type=text],input[type=password],input[type=search],textarea,select,.fld,.pickfield,#prompt input[type=text],#prompt textarea,#prompt select,#s-general select{border:2px solid var(--ink-line)!important;border-radius:12px 16px 11px 18px/16px 11px 18px 12px}
+.seg,#s-general .seg{border:2px solid var(--ink-line)}
+.preset,.tile,.mode-pick,.walk-choice,.ws-tabs .tab{border:2.5px solid var(--ink-line)}
+.preset,.tile,.mode-pick,.walk-choice{border-radius:18px 24px 16px 22px/22px 16px 24px 18px}
+.preset.on,.tile.on,.mode-pick[aria-pressed="true"],.walk-choice:has(input:checked){border-color:var(--mango);box-shadow:4px 4px 0 var(--mango)}
+.nav.on{border:2.5px solid var(--ink-line);box-shadow:3px 3px 0 var(--shadow);border-radius:14px 20px 12px 18px/18px 12px 20px 14px}
+.nav{border:2.5px solid transparent}
+.nav svg.ink{width:24px;height:24px;flex:0 0 24px;stroke-width:4.4}
+.brand svg.ink{width:34px;height:30px;stroke-width:8}
+body.dark .nav svg.ink,body.dark .brand svg.ink{stroke:#F4ECDC!important}
+.nav svg.ink,.nav svg.ink *,.brand svg.ink,.brand svg.ink *,body.dark .nav svg.ink,body.dark .brand svg.ink{filter:none!important}
+body.dark .nav.on svg.ink{stroke:#14302E!important}
+
+/* One soft colour for each part of the Settings and Writing styles pages. */
+#s-general .tint-mango,#prompt .ws.styles{background:var(--t1)}
+#s-general .tint-teal,#prompt .ws.tryit{background:var(--t2)}
+#s-general .tint-blue,#prompt .ws.edit-card{background:var(--t4)}
+#s-general .tint-lavender,#prompt .ws.builder-card{background:var(--t3)}
+#s-general .tint-rose,#prompt .ws.apps-card{background:var(--t5)}
+body.dark #s-general,body.dark #prompt{--muted:#A9BDB9}
+
+/* Orange words on a pale page need the darker orange to be read easily. */
+body:not(.dark) details summary,body:not(.dark) #s-aikeys .warn,body:not(.dark) #writecard .warn,body:not(.dark) #s-general .warn{color:#9A4D00}
+
+/* Drawings that stand where emoji were. */
+.preset .e,.tile .e,h2 .e{display:block;width:40px;height:40px}
+.preset .e svg,.tile .e svg,h2 .e svg{width:40px;height:40px;stroke-width:4}
+h2 .e{display:inline-block;width:30px;height:30px;vertical-align:middle;margin-right:8px}
+h2 .e svg{width:30px;height:30px}
+
+/* The welcome steps: a drawing above each heading and beside each choice; the card is only as tall as its step. */
+.walk>main{flex:0 0 auto}
+.walk-art{display:block;width:44px;height:44px}
+.walk-card>.walk-art{width:56px;height:56px;margin-bottom:6px}
+.walk-art svg{width:100%;height:100%;stroke-width:4}
+.walk-choice{grid-template-columns:20px 1fr 44px}
+
+/* A menu icon gives one small wiggle under the pointer. */
+.nav:hover svg{transform:none}
+.nav:hover svg.ink{animation:navnudge .45s ease 1}
+@keyframes navnudge{0%,100%{transform:none}30%{transform:rotate(-7deg) scale(1.08)}65%{transform:rotate(5deg) scale(1.08)}}
+
+/* Nothing else jumps, tilts or slides under the pointer. */
+.preset:hover,.tile:hover,.btn:hover,.btn:active,.item:hover,.mode-pick:hover,.ws-tabs .tab:active{transform:none!important}
+.tile:hover{box-shadow:none}
+.tile.on:hover{box-shadow:4px 4px 0 var(--mango)}

@@ -1,0 +1,80 @@
+/* Built by Saiful Pantho */
+/* Home page look, copied from the design mockup; colours come from style.css. */
+
+/* Voice rank and holler of the week sit side by side, the rank wider. */
+#home .topside,#home .pairrow{display:flex;flex-wrap:wrap;column-gap:16px}
+#home .topside>.card{flex:1 1 260px;min-width:0}
+#home .topside>.card.hero{flex:2.4 1 520px}
+#home .pairrow>.card{flex:1 1 300px;min-width:0}
+
+/* The voice rank card. */
+.herotop{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.heroside{flex:1;min-width:220px}
+.rankname{font-size:32.5px;font-weight:600;line-height:1.1}
+.say{display:inline-block;margin-top:8px;background:var(--card);color:var(--text);border-radius:18px;padding:10px 14px;font-weight:600;box-shadow:0 6px 18px var(--line)}
+.hero .track{height:14px;border-radius:999px;background:var(--wash);overflow:hidden;margin:14px 0;border:2px solid var(--ink-line)}
+.hero .track b{display:block;height:100%}
+.found{font-size:13px;font-weight:600;margin-bottom:8px}
+.ranks{display:flex;flex-wrap:wrap;gap:6px}
+.rank{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 74px;min-height:64px;border:2px solid transparent;border-radius:14px;background:var(--wash);color:var(--text);padding:8px 4px;font-size:13px}
+.rank .dot{flex:none;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.rank.secret{border:2px dashed var(--muted);cursor:default;color:var(--muted)}
+.rank.secret .dot{border:2px dashed var(--muted);box-sizing:border-box}
+
+/* Holler of the week: a dark card in both looks. */
+#home .card.feature{background:var(--feature);color:#FFF8EC}
+.feature .withicon{display:flex;align-items:center;gap:10px}
+.feature svg.ink{stroke:#FFF8EC!important;filter:url(#boil)!important}
+.feature .quote{margin:6px 0 4px;font-size:15.5px;overflow-wrap:anywhere}
+.feature .when{font-size:13px;opacity:.8}
+
+/* The four coloured tiles. */
+.stats{display:flex;flex-wrap:wrap;column-gap:16px}
+.stats>.card{flex:1 1 170px;min-width:0}
+.stat .emo{display:block;height:58px;margin-bottom:8px}
+.stat .big{font-size:26px;font-weight:600;line-height:1.1}
+#home .stat .sub{margin:0 0 8px;color:var(--text)}
+.days{display:flex;gap:3px}
+.daydot{width:18px;height:18px;border-radius:50%;background:#ffffff30;border:2px solid var(--ink-line);box-sizing:border-box;font-size:12px;line-height:14px;text-align:center;font-weight:600;color:#14302E}
+.daydot.on{background:#FFB347}
+
+/* Small outlined button under a number. */
+.how{border:2px solid var(--ink-line);border-radius:999px;background:var(--card);color:var(--text);font-size:13px;font-weight:600;padding:4px 12px}
+
+/* Where the saved time comes from. */
+#home .card.math{background:var(--t2)}
+.race{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.race span{width:110px;flex:none}
+.race i{display:block;height:18px;max-width:calc(100% - 210px);min-width:6px;flex:0 1 auto;border:2.5px solid var(--ink-line);border-radius:10px 16px 9px 18px/16px 9px 18px 10px}
+.math .sum{margin:12px 0 4px;font-size:14px;font-weight:600}
+.math h2{margin-top:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.idea{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--ink-line);border-radius:18px 24px 16px 22px/22px 16px 24px 18px;padding:10px 12px}
+.idea svg{flex:none}
+
+/* The bookshelf. */
+.shelf{display:flex;flex-wrap:wrap;align-items:stretch;gap:18px 0}
+.shelfitem{flex:1 1 20%;min-width:112px;min-height:150px;border:0;background:none;color:var(--text);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.obj{display:block;margin-bottom:-2px;overflow:visible;filter:url(#boil)}
+.shelfitem.locked .obj{opacity:.38;filter:url(#boil) grayscale(1)}
+.plank{display:block;width:100%;height:12px;background:#b0794a;border-top:3px solid var(--ink-line);border-bottom:3px solid var(--ink-line)}
+.shelfitem b{margin-top:8px;font-size:13px}
+.shelfitem small{font-size:13px;color:var(--muted)}
+
+/* Secret badges: only the earned ones are drawn. */
+.meter{height:12px;border-radius:99px;border:2px solid var(--ink-line);overflow:hidden;margin-bottom:14px}
+.meter b{display:block;height:100%;background:#FF8A00}
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px;border-radius:18px 26px 16px 24px/24px 16px 26px 18px;border:3px solid var(--ink-line)}
+.badge svg.ink{box-sizing:content-box;width:54px;height:54px;padding:10px;border-radius:50%;background:#FFF6E4;border:3px solid #FF8A00;stroke:#14302E!important;stroke-width:4;filter:url(#boil)!important}
+.badge small{color:var(--muted);font-size:13px}
+.freshtag{font-size:12px;font-weight:600;background:#FF8A00;color:#14302E;border-radius:99px;padding:1px 8px}
+
+/* When and where. */
+.bars{display:flex;align-items:flex-end;gap:3px;height:80px}
+.bars i{flex:1;background:#FF8A00;border-radius:4px 4px 0 0}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.app-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.app-row span:first-child{width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-row .t{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.app-row .t b{display:block;height:100%;background:#1E9486}

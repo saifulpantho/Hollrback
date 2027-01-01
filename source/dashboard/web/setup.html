@@ -1,0 +1,35 @@
+<!-- Built by Saiful Pantho -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only this folder's own files may run or load. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollrback setup</title>
+<!-- The dashboard's colours and fonts, then the walkthrough layout. -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="setup.css">
+<link rel="stylesheet" href="marker.css">
+<link rel="stylesheet" href="roomy.css">
+<script src="art.js"></script>
+</head>
+<body>
+<!-- The walkthrough: one card, filled in step by step by setup.js. -->
+<div class="walk">
+  <header class="walk-top">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FF8A00"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M19 16v32M45 16v32"/></g><path d="M19 32q4-8 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#14302E" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div class="walk-brand">Hollrback<small>Setup: a few short steps</small></div>
+  </header>
+  <main class="walk-card" id="stage"></main>
+</div>
+
+<!-- Short messages from the program. -->
+<div class="toast" id="toast"></div>
+
+<!-- Shared page helpers first, then the walkthrough. -->
+<script src="look.js"></script>
+<script src="app.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

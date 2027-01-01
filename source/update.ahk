@@ -1,0 +1,167 @@
+; Built by Saiful Pantho
+; The weekly look for a newer version, its notice, and installing it when the user presses the button.
+
+; Look a minute after start, then every few hours whether a week has passed.
+UpdateInit() {
+    ; Clear away downloads left by an earlier update.
+    Loop Files, A_Temp "\Hollrback-update-*", "D"
+        try DirDelete(A_LoopFileFullPath, true)
+    SetTimer(UpdateTick, -60000)
+}
+
+; Check GitHub when the setting is on and the last answer is a week old.
+UpdateTick() {
+    global sessionPhase
+    SetTimer(UpdateTick, -21600000)
+    if (!LoadAppConfig().checkUpdates)
+        return
+    state := ScriptPath("data\update.ini")
+    last := IniRead(state, "update", "checked", "")
+    try {
+        if (last != "" && DateDiff(A_Now, last, "Days") < 7)
+            return
+    }
+    ; Never interrupt a dictation; look again soon.
+    if (sessionPhase != "idle") {
+        SetTimer(UpdateTick, -600000)
+        return
+    }
+    release := LatestRelease()
+    ; No answer: try again at the next tick.
+    if (release.status != 200 && release.status != 404)
+        return
+    try {
+        DirCreate(ScriptPath("data"))
+        IniWrite(A_Now, state, "update", "checked")
+        ; Each newer version is announced only once.
+        if (release.version == "" || VerCompare(release.version, AppVersionText()) <= 0)
+            return
+        if (IniRead(state, "update", "told", "") == release.version)
+            return
+        IniWrite(release.version, state, "update", "told")
+    } catch {
+        return
+    }
+    UpdateNotice(release)
+}
+
+; A small window in the corner that does not take the keyboard away.
+UpdateNotice(release) {
+    static window := ""
+    if IsObject(window)
+        window.Destroy()
+    window := Gui("+AlwaysOnTop -MinimizeBox -MaximizeBox", "Hollrback update")
+    ; A name Windows does not have is ignored, so Windows 10 keeps Segoe UI.
+    window.MarginX := 28, window.MarginY := 24
+    window.SetFont("s10", "Segoe UI")
+    window.SetFont(, "Segoe UI Variable Text")
+    window.AddText("w340", "Hollrback " release.version " is ready.`nYour settings stay as they are.")
+    status := window.AddText("w340 r2", "Nothing is downloaded until you press Update now.")
+    ; Only the built app can replace itself, and only with a download that can be checked.
+    if (A_IsCompiled && release.zipUrl != "" && release.digest != "") {
+        update := window.AddButton("w140 h30 Default", "Update now")
+        update.OnEvent("Click", (*) => (update.Enabled := false, status.Value := "Downloading...", SetTimer(() => UpdateNow(release, status, update), -50)))
+        news := window.AddButton("x+20 w140 h30", "What's new")
+    } else {
+        news := window.AddButton("w140 h30 Default", "What's new")
+    }
+    news.OnEvent("Click", (*) => Run("https://github.com/" AppRepo() "/releases/latest"))
+    window.Show("Hide AutoSize")
+    ; Measure in real screen pixels, so the notice stays on screen when Windows display scaling is above 100%.
+    WinGetPos(, , &width, &height, window.Hwnd)
+    MonitorGetWorkArea(MonitorGetPrimary(), , , &right, &bottom)
+    window.Show("NoActivate x" (right - width - 16) " y" (bottom - height - 16))
+}
+
+; Download the new zip, check it, unpack it and hand over to the new program.
+UpdateNow(release, status, button) {
+    folder := A_Temp "\Hollrback-update-" A_TickCount
+    try {
+        ; Only a file from this project's own releases is accepted.
+        if (InStr(release.zipUrl, "https://github.com/" AppRepo() "/releases/download/") != 1)
+            throw Error("The download address is not this project's.")
+        DirCreate(folder "\app")
+        zip := folder "\new.zip"
+        Download(release.zipUrl, zip)
+        ; The file must be exactly the one GitHub describes.
+        if (FileGetSize(zip) != release.size || "sha256:" FileSha256(zip) != StrLower(release.digest))
+            throw Error("The download did not match, so it was thrown away.")
+        status.Value := "Installing..."
+        if (RunWait('"' A_WinDir '\System32\tar.exe" -xf "' zip '" -C "' folder '\app"', folder, "Hide") != 0)
+            throw Error("The download could not be unpacked.")
+        program := folder "\app\Hollrback.exe"
+        if (!FileExist(program) || !FileExist(folder "\app\dashboard\HollrbackDashboard.exe"))
+            throw Error("The download does not hold the program.")
+        UpdateHandOver(folder, program, status)
+    } catch as err {
+        try DirDelete(folder, true)
+        LogErrorLine("Update failed: " err.Message)
+        try {
+            status.Value := "The update did not work. Nothing was changed."
+            button.Enabled := true
+        }
+    }
+}
+
+; Start the new program and close this one, but never in the middle of a dictation.
+UpdateHandOver(folder, program, status) {
+    global sessionPhase
+    if (sessionPhase != "idle") {
+        try status.Value := "Waiting for your dictation to finish..."
+        SetTimer(UpdateHandOver.Bind(folder, program, status), -500)
+        return
+    }
+    try {
+        Run('"' program '" --update "' A_ScriptDir '"', folder "\app")
+        ExitApp()
+    } catch as err {
+        LogErrorLine("Update failed: " err.Message)
+        try status.Value := "The update did not work. Nothing was changed."
+    }
+}
+
+; The newer version already announced, or "" when there is none.
+UpdateWaiting() {
+    version := IniRead(ScriptPath("data\update.ini"), "update", "told", "")
+    return version != "" && VerCompare(version, AppVersionText()) > 0 ? version : ""
+}
+
+; Bring the update notice back when it is picked in the tray menu.
+UpdateOffer() {
+    release := LatestRelease()
+    if (release.version != "" && VerCompare(release.version, AppVersionText()) > 0)
+        UpdateNotice(release)
+    else
+        BubbleShow("note", true, "Could not check for the update. Try again")
+}
+
+; Run by the new program from its temporary folder: copy itself over the old one and start that.
+FinishUpdate(target) {
+    try {
+        if (!FileExist(target "\Hollrback.exe"))
+            throw Error("The old program was not found.")
+        StopOtherCopies()
+        CopyToHome(A_ScriptDir, target)
+        ; Mark the new copy as already welcomed, so no welcome screen appears.
+        SetIniValue(ScriptPath("config.ini"), "General", "Welcomed", target "*" FileGetTime(target "\Hollrback.exe", "M"))
+    } catch as err {
+        LogErrorLine("Update could not be installed: " err.Message)
+        MsgBox("The update could not be installed. Download it from GitHub and run it instead.", "Hollrback", "Icon!")
+    }
+    if FileExist(target "\Hollrback.exe")
+        try Run('"' target '\Hollrback.exe"', target)
+    ExitApp()
+}
+
+; The SHA-256 fingerprint of a file, in small letters.
+FileSha256(path) {
+    data := FileRead(path, "RAW")
+    hash := Buffer(32)
+    ; 0x41 is the built-in handle for SHA-256.
+    if (DllCall("bcrypt\BCryptHash", "Ptr", 0x41, "Ptr", 0, "UInt", 0, "Ptr", data, "UInt", data.Size, "Ptr", hash, "UInt", 32, "UInt") != 0)
+        throw Error("Could not check the download.")
+    text := ""
+    Loop 32
+        text .= Format("{:02x}", NumGet(hash, A_Index - 1, "UChar"))
+    return text
+}

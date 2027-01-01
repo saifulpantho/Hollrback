@@ -1,0 +1,64 @@
+/* Built by Saiful Pantho */
+/* Styles for the History and Word book pages, using the colours of style.css. */
+
+/* Row with the search box and buttons, or the word box and Add */
+.hist-bar{display:flex;gap:10px;align-items:center}
+/* Text boxes on the two pages fill their row */
+#history input,#words input,.fixform textarea{background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+#history input,#words input{flex:1}
+.fixform textarea{width:100%;resize:vertical}
+/* Day heading in the history list */
+.day{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+/* One dictation or one saved correction */
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;background:var(--card);transition:transform .2s}
+.item:hover{transform:translateX(3px)}
+/* Time and buttons on one row */
+.item .top{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+/* Buttons show on hover, or when one has keyboard focus */
+.item .acts{margin-left:auto;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.item:hover .acts,.item:focus-within .acts{opacity:1}
+/* The cleaned text opens the before text when clicked */
+.item .hist-text{cursor:pointer}
+/* The before text stays hidden until the item is opened */
+.item .before{display:none;color:var(--muted);font-size:13px;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.item.open .before{display:block}
+/* Small grey line inside a saved correction; line breaks in a multi-line correction show */
+.fix-meta{color:var(--muted);font-size:13px;white-space:pre-line}
+/* Correction form under an item */
+.fixform{display:grid;gap:8px;margin-top:10px}
+/* Delete all panel: hidden until its button is pressed, text in the normal colour */
+.hist-clear[hidden]{display:none}
+.hist-clear{color:var(--text)}
+.hist-clear p{margin:0;font-size:13px}
+/* The tick box and its words sit on one row */
+.clear-tick{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text)}
+/* The tick box keeps its own size, unlike the text boxes on this page */
+#history .clear-tick input{flex:none;padding:0;width:18px;height:18px;accent-color:#ff8a00}
+/* Empty and count lines */
+.hist-empty,.hist-count{color:var(--muted)}
+.hist-count{margin:10px 0 0;font-size:13px}
+/* Saved corrections block */
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+/* Tab row of the Word book */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+/* Word chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 8px 6px 12px;background:var(--mango-soft);color:var(--text);font-weight:600}
+/* Remove button on a chip */
+.chip button{border:0;background:none;width:20px;height:20px;border-radius:50%;line-height:1;color:var(--text);opacity:.7}
+.chip button:hover{opacity:1;background:#0001}
+/* Pair rows: when I say, arrow, write, remove */
+.pair{display:grid;grid-template-columns:1fr 30px 1fr 30px;gap:10px;align-items:center;margin-top:10px}
+.pair input{width:100%}
+.pair .arrow{text-align:center;color:var(--muted);font-weight:600}
+.pair .x{border:0;background:none;color:var(--muted);opacity:.7}
+.pair .x:hover{opacity:1}
+/* Heading row above the pairs */
+.pair-head{font-size:13px;color:var(--muted);font-weight:600}
+/* Add a pair button sits below the rows */
+.add-pair{margin-top:12px}
+/* Delete buttons: red text on the card, quiet until hovered */
+.btn.danger{background:none;border:1px solid var(--line);color:#B42318}
+.btn.danger:hover{background:var(--mango-soft)}
+body.dark .btn.danger{color:#FFB4A9}

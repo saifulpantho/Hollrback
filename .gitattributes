@@ -1,0 +1,5 @@
+# Text files are stored with Windows line endings; pictures and programs are left alone.
+* text=auto eol=crlf
+*.ico binary
+*.png binary
+*.dll binary

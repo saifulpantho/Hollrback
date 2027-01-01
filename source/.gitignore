@@ -1,0 +1,4 @@
+# The owner's own files stay out of the repository.
+/config.ini
+/words.txt
+/data/

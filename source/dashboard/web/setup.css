@@ -1,0 +1,53 @@
+﻿/* Built by Saiful Pantho */
+/* The first-run walkthrough: one centred card in the dashboard's colours and fonts. Text contrast is at least 4.5:1. */
+.walk{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
+/* Logo row above the card */
+.walk-top{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin-bottom:16px}
+/* App name and its small line */
+.walk-brand{font-weight:600;font-size:15.5px}
+.walk-brand small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+/* The card that holds one step */
+.walk-card{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+/* Step heading; it takes focus so screen readers announce the step */
+.walk-card h1{margin:0 0 8px;font-size:20.5px;letter-spacing:-.01em;outline:none}
+/* Step line under the heading */
+.walk-lead{margin:0 0 16px;color:var(--muted)}
+/* Small note under a step */
+.walk-note{margin:12px 0 0;color:var(--muted);font-size:13px}
+/* Box that shows a test result in plain words */
+.walk-result{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--text);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* A list of radio choices */
+.walk-group{display:grid;gap:10px;margin-top:6px}
+/* One radio choice as a card */
+.walk-choice{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;border:2px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;background:var(--card);color:var(--text)}
+/* A chosen card gets the mango edge */
+.walk-choice:has(input:checked){border-color:var(--mango);box-shadow:0 6px 18px #FF8A0022}
+/* The radio dot in mango */
+.walk-choice input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--mango-deep)}
+/* Title of a choice */
+.walk-choice b{display:block;margin-bottom:2px}
+/* Plain line under a choice */
+.walk-choice small{color:var(--muted)}
+/* A labelled text box */
+.walk-field{margin-top:12px}
+/* A box that does not apply stays out of sight */
+.walk-field[hidden]{display:none}
+.walk-field label{display:block;font-weight:600;margin-bottom:4px}
+/* Text boxes and the practice box use the field colour */
+.walk-field input,.walk-field textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text)}
+/* The practice box is tall enough to talk into */
+.walk-practice{min-height:150px;resize:vertical;font-size:14px}
+/* Row of buttons in a step */
+.walk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+/* Back and Next row at the foot of a step */
+.walk-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+/* Quiet buttons: Back, the test buttons and the key page link */
+.walk-back,.walk-test,.walk-link{border:1px solid var(--line);background:none;color:var(--text);border-radius:999px;padding:9px 18px;font-weight:600}
+.walk-back:hover,.walk-test:hover,.walk-link:hover{background:var(--mango-soft)}
+.walk-back:disabled,.walk-test:disabled{color:var(--muted);cursor:not-allowed;background:none}
+/* The orange Next button: dark text (#14302E, 5.9:1 on the orange) */
+.walk-next{border:0;border-radius:999px;padding:10px 24px;background:#FF8A00;color:#14302E;font-weight:600}
+.walk-next:hover{background:#FF9D2E;color:#14302E}
+/* Disabled Next: pale orange with dark grey text (7.3:1) */
+.walk-next:disabled{background:#FFE9CC;color:#3D4F4C;cursor:not-allowed}
+body.dark .walk-next:disabled{background:#3B2A12;color:#D6E0DD}

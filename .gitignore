@@ -1,0 +1,20 @@
+# Keys, recordings, history and other private files never go into the repository.
+data/
+*.key
+*.wav
+*.flac
+*.jsonl
+*.tmp
+*.log
+# The user's own presets, settings and word book; clean copies are in source/defaults.
+presets/
+source/config.ini
+source/words.txt
+# Build results and archives.
+dist/
+*.zip# Private work notes and reviews: never part of the public repository.
+STATUS*.md
+_log/
+AGENTS.md
+source.zip
+hollrback/

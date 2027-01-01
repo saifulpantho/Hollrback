@@ -1,0 +1,191 @@
+<!-- Built by Saiful Pantho -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only this folder's own files may run or load. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollrback</title>
+<!-- All colours, spacing and layout come from this one stylesheet. -->
+<link rel="stylesheet" href="style.css">
+<!-- The drawings used on the pages. -->
+<script src="art.js"></script>
+<link rel="stylesheet" href="ai.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="engineer.css">
+<link rel="stylesheet" href="marker.css">
+<link rel="stylesheet" href="roomy.css">
+</head>
+<body>
+<!-- The whole window: side bar on the left, page content on the right. -->
+<div class="app">
+
+  <!-- Side bar: logo, page buttons, settings submenu and theme switch. -->
+  <aside class="side">
+    <!-- Logo mark and the app name with its small tagline. -->
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#FF8A00"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M19 16v32M45 16v32"/></g><path d="M19 32q4-8 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#14302E" stroke-width="4.5" stroke-linecap="round"/></svg>
+      <div>Hollrback<small>You holler, it writes back</small></div>
+    </div>
+    <!-- Page buttons: each one carries the name of the page it shows. -->
+    <button class="nav" data-p="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="nav" data-p="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+    <button class="nav" data-p="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>My words</button>
+    <button class="nav" data-p="prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Writing styles</button>
+    <button class="nav on" data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</button>
+    <!-- Settings submenu: opens like an accordion when Settings is chosen. -->
+    <div class="subnav open" id="subnav">
+      <button class="sub on" data-t="general">General</button>
+      <button class="sub" data-t="aikeys">AI and keys</button>
+    </div>
+    <!-- Bottom of the side bar: light and dark theme buttons. -->
+    <div class="foot">
+      <div class="mode"><button class="on" data-m="light">Light</button><button data-m="dark">Dark</button></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Filled in by its own script. -->
+    <section class="page" id="home"></section>
+
+    <!-- Filled in by its own script. -->
+    <section class="page" id="history"></section>
+
+    <!-- Filled in by its own script. -->
+    <section class="page" id="words"></section>
+
+    <!-- Filled in by its own script. -->
+    <section class="page" id="prompt"></section>
+
+    <!-- Settings page: the one that is open at the start. -->
+    <section class="page on" id="settings">
+      <div class="head"><h1>Settings</h1><p>Make Hollrback work your way.</p></div>
+      <!-- Two tabs that switch between the settings groups. -->
+      <div class="tabs"><div class="seg" id="stabs"><button class="on" data-t="general">General</button><button data-t="aikeys">AI and keys</button></div></div>
+
+      <!-- General settings: each part is a section that opens and closes. -->
+      <div id="s-general">
+        <!-- How your voice becomes text and which AI writes it back, side by side. -->
+        <div class="card ws tint-mango">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>Listening and writing</b><small id="sum-listen"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <div class="pair" id="choices">
+              <!-- First choice: how your voice becomes text. -->
+              <div><h3>How should Hollrback listen?<button class="reset" data-reset="listen">Reset to default</button></h3>
+                <p class="sub">Hold your talk key, talk, let go.</p>
+                <div class="presets" style="grid-template-columns:1fr 1fr" id="listenpick" data-key="Dictation">
+                  <button class="preset on" data-value="cloud"><span class="e">☁️</span><b>Cloud AI (your own key)</b><small>Best accuracy. Your voice is sent to a cloud service.</small></button>
+                  <button class="preset" data-value="windows"><span class="e">🖥️</span><b>Windows voice typing</b><small>Free and built into Windows. No key needed.</small></button>
+                </div>
+              </div>
+              <!-- Second choice: which AI writes your words back; ai.js fills it. -->
+              <div id="writecard"></div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <!-- Which languages are spoken and how they are written; language.js fills it. -->
+        <div class="card ws tint-teal" id="langcard">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>Language</b><small id="sum-lang"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <button class="reset" type="button" id="langreset">Reset to default</button>
+            <h3>Dictation language</h3>
+            <p class="sub">Your main language starts as English. Change it any time.</p>
+            <div class="langline"><b>Main language</b><div class="picker" id="mainpick"><button type="button" class="pickfield" aria-expanded="false"><span></span><span aria-hidden="true">⌄</span></button>
+                <div class="pickbox" hidden><input type="text" aria-label="Search languages" placeholder="Search languages" maxlength="40"><div class="picklist"></div></div></div></div>
+            <div id="otherbox" hidden><b>Other languages you speak</b><div class="chips" id="chips"></div></div>
+            <button type="button" class="linkbtn" id="showadd">+ Add another language</button>
+            <div class="langline" id="addline" hidden><b>Add a language</b><div class="picker" id="addpick"><button type="button" class="pickfield" aria-expanded="false"><span></span><span aria-hidden="true">⌄</span></button>
+                <div class="pickbox" hidden><input type="text" aria-label="Search languages" placeholder="Search languages" maxlength="40"><div class="picklist"></div></div></div></div>
+            <div id="modes" hidden>
+              <h3>How should it be written?</h3>
+              <p class="sub">All your styles follow this. It needs a tidying service; without one your words are pasted as heard.</p>
+              <button type="button" class="mode-pick" data-writing="own"><b>Own script, English words in English</b><small></small></button>
+              <button type="button" class="mode-pick" data-writing="latin"><b>English letters</b><small></small></button>
+              <button type="button" class="mode-pick" data-writing="translate"><b></b><small></small></button>
+            </div>
+            <p class="sub" id="winlang" hidden>Windows voice typing listens only in the language chosen in Windows itself, and only in languages Windows supports.</p>
+          </div></div></div>
+        </div>
+
+        <!-- The talk key, the sounds and the floating badge. -->
+        <div class="card ws tint-blue">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>Talking and the badge</b><small id="sum-talk"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <div class="pair">
+              <div><h3>Dictation<button class="reset" data-reset="dictation">Reset to default</button></h3>
+                <div class="row"><div class="t"><b>Talk key</b><small>No Right Ctrl on your laptop? Pick another key. With Windows voice typing, any press of it starts typing, so it stops working for shortcuts.</small></div><button class="btn ghost small" type="button" id="keychange" aria-expanded="false">Change</button></div>
+                <div id="keypick" hidden>
+                  <div class="keys" data-key="TalkKey"><button class="btn ghost small" data-value="rctrl">Right Ctrl</button><button class="btn ghost small" data-value="ralt">Right Alt</button><button class="btn ghost small" data-value="f8">F8</button><button class="btn ghost small" data-value="f9">F9</button></div>
+                  <button class="btn ghost small capture" type="button" data-capture>Press my own key</button>
+                </div>
+                <div class="row"><div class="t"><b>How to press it</b><small>Hold to talk, or tap once to start and stop</small></div><div class="seg" data-key="Trigger"><button class="on" data-value="hold">Hold</button><button data-value="toggle">Tap once</button></div></div>
+                <div class="row"><div class="t"><b>Sounds</b><small>A short beep when text is pasted or something goes wrong</small></div><input type="checkbox" class="switch" data-key="Sounds"></div>
+<div class="row"><div class="t"><b>Select and tidy (Ctrl+Alt+H)</b><small>Cleans the text you select with your AI service and pastes it back. Off by default. The selected text is sent to that service.</small></div><input type="checkbox" class="switch" data-key="PolishHotkey"></div>
+              </div>
+              <div><h3>Floating badge<button class="reset" data-reset="button">Reset to default</button></h3>
+                <div class="row"><div class="t"><b>Message bubbles</b><small>The little notes above the badge</small></div><div class="seg" data-key="Bubbles"><button data-value="all">All</button><button class="on" data-value="problems">Problems only</button><button data-value="off">Off</button></div></div>
+                <div class="row"><div class="t"><b>Show the badge</b><small>The little logo badge on your screen</small></div><input type="checkbox" class="switch" data-key="ShowButton"></div>
+                <div class="row"><div class="t"><b>Size</b></div><div class="seg" data-key="ButtonSize"><button data-value="small">Small</button><button class="on" data-value="medium">Medium</button><button data-value="large">Large</button></div></div>
+                <div class="row"><div class="t"><b>Start with Windows</b><small>Open Hollrback when you sign in</small></div><input type="checkbox" class="switch" data-key="StartWithWindows"></div>
+                <div class="row"><div class="t"><b>Lost the badge?</b><small>Rings spread from it so you can spot it</small></div><button class="btn ghost small" data-find>Find my badge</button></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div>
+
+        <!-- What is saved and for how long. -->
+        <div class="card ws tint-lavender">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>History</b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <button class="reset" data-reset="history">Reset to default</button>
+            <div class="row"><div class="t"><b>Save history</b><small>Keep a before and after of each dictation, saved as plain text on this PC. Turn off for private mode.</small></div><input type="checkbox" class="switch" data-key="SaveHistory"></div>
+            <div class="row"><div class="t"><b>Keep for</b><small>Older dictations are deleted by themselves</small></div><select data-key="KeepDays"><option value="7">7 days</option><option value="30">30 days</option><option value="0">Forever</option></select></div>
+          </div></div></div>
+        </div>
+
+        <!-- Who made the app; this credit stays in every version (see NOTICE.md). -->
+        <div class="card ws tint-plain" id="about">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>About and updates</b><small id="sum-about"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <p class="sub">Dictation apps can charge every month and take hundreds of MB of RAM in the background. Hollrback is free, open source and is built to use very little memory while it waits, so your local AI models get the rest.</p>
+            <div class="row"><div class="t"><b>Made by Saiful Pantho</b><small>Version <span id="version">2.0</span>. Free software under the GPL, version 3. https://github.com/Saifulpantho</small></div><button class="btn ghost small" data-site>Holler at me</button></div>
+            <!-- Look for a newer version by itself once a week, or when the button is pressed. -->
+            <div class="row"><div class="t"><b>Check every week</b><small>Asks GitHub once a week and tells you about a newer version</small></div><input type="checkbox" class="switch" data-key="CheckUpdates"></div>
+            <div class="row"><div class="t"><b>Updates</b><small id="updatetext">Not checked yet</small></div><div><button class="btn small" id="getupdate" data-getupdate hidden>Open download page</button> <button class="btn ghost small" data-update>Check for updates</button></div></div>
+          </div></div></div>
+        </div>
+
+        <!-- Undo everything the welcome screen set up. -->
+        <div class="card ws tint-rose remove">
+          <button class="fold-head" type="button" aria-expanded="false"><span><b>Remove Hollrback</b><small id="sum-remove"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="fold"><div><div class="fold-body">
+            <label class="row wipebox"><div class="t"><b>Also delete my data</b><small>Deletes your settings, words, history and saved keys. Leave off to keep them for next time.</small></div><input type="checkbox" class="switch" id="wipe"></label>
+            <div class="row"><div class="t"><small>Takes away the startup entry, the icons and the safe copy</small></div><button class="btn ghost small" data-remove>Remove Hollrback</button></div>
+          </div></div></div>
+        </div>
+      </div>
+
+      <!-- AI and keys settings, filled in by ai.js. -->
+      <div id="s-aikeys" hidden></div>
+    </section>
+  </main>
+
+  <!-- Short messages shown by the program, filled in by app.js. -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- Page behaviour: app.js first, then one script per page. -->
+<script src="look.js"></script>
+<script src="app.js"></script>
+<script src="ai.js"></script>
+<script src="home.js"></script>
+<script src="history.js"></script>
+<script src="words.js"></script>
+<script src="engineer.js"></script>
+<script src="settings.js"></script>
+<script src="language.js"></script>
+</body>
+</html>

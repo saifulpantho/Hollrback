@@ -1,0 +1,98 @@
+/* Built by Saiful Pantho */
+/* AI and keys page: status dots, key rows, fields and buttons. */
+/* Status dot base size and shape. */
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+/* Green dot: key tested and working in this window. */
+.dot.g{background:#2E9E5B}
+/* Amber dot: key saved but not tested, or the test failed. */
+.dot.y{background:#E0A100}
+/* Grey dot: no key. */
+.dot.n{background:#8A9A97}
+/* One key row, wrapping on narrow windows. */
+.key-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+/* No line above the first key row. */
+.key-row:first-child{border-top:0}
+/* Name and status text block. */
+.key-text{flex:1 1 160px;min-width:0}
+/* Status line under the name. */
+.key-line{display:block;color:var(--muted)}
+/* Key box grows to fill the row. */
+.key-row .fld{flex:1 1 200px;width:auto}
+/* Buttons in a key row keep their size. */
+.key-row button{flex:0 0 auto}
+/* Text and select boxes, styled like the rest of the page. */
+.fld{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 10px}
+/* Focused box gets the mango border and outline. */
+.fld:focus{outline:2px solid var(--mango);outline-offset:1px;border-color:var(--mango)}
+/* Placeholder text readable in light and dark. */
+.fld::placeholder{color:var(--muted);opacity:1}
+/* Boxes in a card row take a fixed share of the width. */
+.row .fld{flex:0 1 240px;width:240px;max-width:55%}
+/* Mango button text stays ink on hover, which keeps 4.5:1 contrast. */
+#s-aikeys .btn:hover{background:#FFA23A}
+
+/* Rows that do not apply to the chosen listening service are hidden. */
+.row[hidden]{display:none}
+
+/* Hidden controls stay hidden even when their class sets a layout. */
+#s-aikeys [hidden]{display:none !important}
+/* Warning line under the listening service. */
+#s-aikeys .warn{color:var(--mango-deep);font-weight:600}
+
+/* Group headings on the Keys card. */
+.key-group{margin:14px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* The name takes the space, so the boxes and buttons line up on the right. */
+#s-aikeys .key-row .key-text{flex:1 1 240px}
+#s-aikeys .key-row .fld{flex:0 1 220px}
+/* A key shown on request. */
+.key-value{display:block;word-break:break-all;user-select:all;font-size:13px}
+
+/* A service name can be clicked to rename it. */
+.key-name{cursor:text}
+#s-aikeys .key-text .fld{width:100%}
+
+/* Model drop down with its typed box. */
+:is(#s-aikeys,#writecard) .pick{flex:0 1 240px;width:240px;max-width:55%}
+:is(#s-aikeys,#writecard) .pick .fld{width:100%;max-width:none}
+
+/* Searchable model list. */
+:is(#s-aikeys,#writecard) .pick{position:relative}
+:is(#s-aikeys,#writecard) .pick-open{text-align:left;cursor:pointer;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#s-aikeys,#writecard) .pick-panel{position:absolute;z-index:30;right:0;top:calc(100% + 4px);width:300px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:8px}
+:is(#s-aikeys,#writecard) .pick-list{max-height:240px;overflow:auto;margin-top:6px}
+:is(#s-aikeys,#writecard) .pick-item{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:8px;cursor:pointer;word-break:break-all}
+:is(#s-aikeys,#writecard) .pick-item:hover,:is(#s-aikeys,#writecard) .pick-item:focus{background:var(--mango-soft)}
+:is(#s-aikeys,#writecard) .pick-item.on{font-weight:600}
+:is(#s-aikeys,#writecard) .pick-item.extra{color:var(--muted)}
+:is(#s-aikeys,#writecard) .pick-note{padding:6px 8px;color:var(--muted)}
+
+/* A saved model the service no longer lists. */
+:is(#s-aikeys,#writecard) .pick-open.gone{color:var(--mango)}
+
+/* The write-back choices sit side by side. */
+#writecard .presets{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#choices{align-items:stretch;margin-bottom:17px}
+#choices > .card{margin:0;min-width:0}
+#choices #listenpick{grid-template-columns:repeat(auto-fit,minmax(130px,1fr)) !important}
+#writecard [hidden]{display:none}
+
+/* The add form takes two lines: service, name and ability, then address and key. */
+#s-aikeys .add-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:8px}
+#s-aikeys .add-part{grid-column:span 2;min-width:0}
+#s-aikeys .add-part small{display:block;color:var(--muted);margin-bottom:4px}
+#s-aikeys .add-line{display:flex;gap:8px;align-items:center}
+#s-aikeys .add-line .fld{width:100%;max-width:none;min-width:0;flex:1}
+#s-aikeys .f-url,#s-aikeys .f-key{grid-column:span 3}
+#s-aikeys .add-part:has(.fld[hidden]){display:none}
+/* An online service only needs a key, which then has the second line to itself. */
+#s-aikeys .add-grid:has(.f-url .fld[hidden]) .f-service,#s-aikeys .add-grid:has(.f-url .fld[hidden]) .f-key{grid-column:1/-1}
+/* General: the two choice cards share one shape, tile above button. */
+#choices > .card{display:flex;flex-direction:column}
+#choices .presets{flex:1;align-items:stretch}
+#choices .pick-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+#choices .pick-col .preset{flex:1}
+#choices .pick-col .btn{align-self:center}
+#choices .pick-col .btn.blank{visibility:hidden}
+#choices h2{min-height:2.6em}
+/* Select model shows only under the chosen tile; its space stays so the cards do not jump. */
+#choices .pick-col .preset:not(.on) + .btn{visibility:hidden}
