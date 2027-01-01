@@ -26,6 +26,14 @@ An AI can also tidy your words, either a model on your PC or an online service. 
 
 Add your language in Settings. How well it works depends on what you choose.
 
+## Make it yours
+
+- **Styles:** use 16 ready ones or build your own. Styles need an AI.
+- **Per app:** give each app its own style.
+- **Your words:** add your spellings and word swaps.
+- **Share:** export your styles for others to import.
+- **Improve it:** the code is open. Change it or suggest a change on GitHub.
+
 ## Your data
 
 Your settings and history stay on your PC. Your AI keys are kept in Windows Credential Manager, not in a file.
