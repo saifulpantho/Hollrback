@@ -28,7 +28,7 @@ Add your language in Settings. How well it works depends on what you choose.
 
 ## Your data
 
-Settings and history are saved in your Windows account. Your AI keys are kept in Windows Credential Manager, not in a file.
+Your settings and history stay on your PC. Your AI keys are kept in Windows Credential Manager, not in a file.
 
 ## More
 
