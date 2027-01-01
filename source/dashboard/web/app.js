@@ -62,6 +62,29 @@ function applyState(settings) {
   }
 }
 
+// Put the History reset button back to rest and hide its warning.
+function calmReset(button) {
+  button.textContent = "Reset to default";
+  document.getElementById("resetwarn").hidden = true;
+}
+
+// History reset deletes old dictations, so the first press only warns and the second press resets.
+function confirmReset(button, click) {
+  if (button.textContent !== "Sure?") {
+    button.textContent = "Sure?";
+    document.getElementById("resetwarn").hidden = false;
+    button.focus();
+    return false;
+  }
+  if (click.detail > 1) return false; // A double click does not count as the second press.
+  calmReset(button);
+  return true;
+}
+
+// Leaving the History reset button cancels the question.
+var historyReset = document.querySelector('[data-reset="history"]');
+if (historyReset) historyReset.addEventListener("blur", function () { calmReset(historyReset); });
+
 // One click listener for the whole page.
 document.addEventListener("click", function (e) {
   var t = e.target && e.target.closest ? e.target.closest("button") : null;
@@ -69,7 +92,10 @@ document.addEventListener("click", function (e) {
   if (t.dataset.p) { showPage(t.dataset.p); return; } // Side bar page buttons.
   if (t.dataset.t) { showPage("settings"); showTab(t.dataset.t); showPanels(t.dataset.t); return; } // Settings group buttons.
   if (t.dataset.m) { setTheme(t.dataset.m, true); return; } // Light and dark buttons.
-  if (t.dataset.reset) { post("reset|" + t.dataset.reset); return; } // Reset buttons on the cards.
+  if (t.dataset.reset) { // Reset buttons on the cards; only History asks a second time.
+    if (t.dataset.reset !== "history" || confirmReset(t, e)) post("reset|" + t.dataset.reset);
+    return;
+  }
   if (t.hasAttribute("data-find")) { post("find"); return; } // Bring the floating button back.
   if (t.hasAttribute("data-remove")) { post("remove|" + (document.getElementById("wipe").checked ? "1" : "0")); return; } // Remove Hollrback.
   if (t.hasAttribute("data-site")) { post("site"); return; } // The website on the About card.

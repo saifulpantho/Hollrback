@@ -140,6 +140,8 @@
           <button class="fold-head" type="button" aria-expanded="false"><span><b>History</b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">⌄</span></button>
           <div class="fold"><div><div class="fold-body">
             <button class="reset" data-reset="history">Reset to default</button>
+            <!-- Shown after the first press of History's Reset to default, saying what the second press does. -->
+            <p class="sub warn" id="resetwarn" hidden>Press Sure? to reset. Dictations older than 7 days will be deleted for good, and Save history turns on.</p>
             <div class="row"><div class="t"><b>Save history</b><small>Keep a before and after of each dictation, saved as plain text on this PC. Turn off for private mode.</small></div><input type="checkbox" class="switch" data-key="SaveHistory"></div>
             <div class="row"><div class="t"><b>Keep for</b><small>Older dictations are deleted by themselves</small></div><select data-key="KeepDays"><option value="7">7 days</option><option value="30">30 days</option><option value="0">Forever</option></select></div>
           </div></div></div>
