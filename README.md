@@ -6,7 +6,7 @@ Free and open source (GPL-3.0). Made by Saiful Pantho.
 
 ## Why Hollrback
 
-- Tiny: a 1.3 MB download, 23 MB of memory while waiting (dashboard closed).
+- Tiny: a 1.3 MB download,  ∼20 MB of memory while waiting (dashboard closed).
 - Free and open source. No account, no subscription.
 - Your choice: your own AI key, a local AI model, or Windows voice typing with no key.
 - Keeps your recording for Try again if speech fails.
