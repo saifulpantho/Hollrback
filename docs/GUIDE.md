@@ -158,4 +158,4 @@ powershell -ExecutionPolicy Bypass -File tools\make-icon.ps1
 
 ## How Hollrback writes back
 
-Under Settings, AI and keys, pick which AI tidies your words (a local model on this PC or a cloud service) and its model.
+Under Settings, General, pick which AI tidies your words (a local model on this PC or a cloud service) and its model.

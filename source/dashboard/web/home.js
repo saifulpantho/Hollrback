@@ -11,6 +11,9 @@
   // What the last message said, and what the user has picked or opened.
   var data = null, pickedRank = null, pickedBook = null, howOpen = false, spin = Math.floor(Math.random() * 9);
 
+  // True after a click that opens the saved-time panel or changes its ideas, so its bars and cards move once.
+  var mathMoves = false;
+
   // The voice ranks: name, colour, soft background, words needed and the line in the speech bubble.
   var ranks = [
     ["Whisper", "#7B8F8C", "var(--t6)", 0, "Everyone starts somewhere."],
@@ -142,7 +145,7 @@
     var how = add(time, "button", "how", howOpen ? "Hide the math" : "How is this counted?");
     how.type = "button";
     how.setAttribute("aria-expanded", howOpen);
-    how.addEventListener("click", function () { howOpen = !howOpen; render(); root.querySelector(".how").focus(); });
+    how.addEventListener("click", function () { howOpen = !howOpen; mathMoves = howOpen; render(); root.querySelector(".how").focus(); });
     var streak = tile(row, "--t5b", window.ART.tiles.streak, data.streak + (data.streak === 1 ? " day" : " days"), "on a streak, best " + data.bestStreak);
     var days = add(streak, "div", "days");
     days.setAttribute("role", "img");
@@ -155,6 +158,8 @@
   function math(parent) {
     var box = card(parent, "Where the " + mins(saved()) + " come from", "The same " + num(data.weekWords) + " words, done two ways.");
     box.classList.add("math");
+    if (mathMoves) box.classList.add("justopened");
+    mathMoves = false;
     [["Typing them", data.typeMin, "#FF9AA5"], ["Hollering them", data.sayMin, "#FFB347"]].forEach(function (r) {
       var row = add(box, "div", "race");
       add(row, "span", "", r[0]);
@@ -176,7 +181,7 @@
     if (fitting().length > 3) {
       var other = add(box, "button", "how", "Show me other ideas");
       other.type = "button";
-      other.addEventListener("click", function () { spin += 3; render(); });
+      other.addEventListener("click", function () { spin += 3; mathMoves = true; render(); });
     }
   }
 

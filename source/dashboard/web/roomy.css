@@ -4,6 +4,11 @@
 /* Extra breathing room around the main content area. */
 main{padding:44px 52px 72px}
 
+/* The page sits in the middle of a wide or maximised window: Home widest, Settings narrowest. */
+.app>main{margin:0 auto;width:100%}
+.app>main:has(>#home.on){max-width:1180px}
+.app>main:has(>#settings.on){max-width:860px}
+
 /* Side navigation gets more inner space between links. */
 .side{padding:26px 18px;gap:10px}
 .nav{padding:12px 14px}
