@@ -1030,11 +1030,19 @@ session_PasteToTarget(textToPaste, targetHwnd, targetTitle) {
         ; Check that focus did not move while waiting for modifiers.
         if (WinExist("A") != targetHwnd)
             return "notpasted"
-        ; With another tab or nowhere to type, leave the text on the clipboard.
-        if (!session_SameBox(targetHwnd, targetTitle) || !HasTextBox(targetHwnd))
+        ; With another tab, leave the text on the clipboard.
+        if (!session_SameBox(targetHwnd, targetTitle))
             return "notpasted"
-        ; Send the paste and show the check mark; the old clipboard comes back a moment later.
+        ; With nowhere to type, leave the text on the clipboard.
+        spot := TextBoxState(targetHwnd)
+        if (spot = "none")
+            return "notpasted"
+        ; Send the paste keys.
         session_PasteKeys(targetHwnd)
+        ; A web page with no box picked may ignore the paste, so the words stay on the clipboard.
+        if (spot = "page")
+            return "notpasted"
+        ; Show the check mark; the old clipboard comes back a moment later.
         ButtonSetState("done")
         session_RestoreLater(previousClip)
         return "pasted"
@@ -1078,15 +1086,20 @@ session_PasteToTarget(textToPaste, targetHwnd, targetTitle) {
         return "notpasted"
     }
     ; With nowhere to type, go back and leave the text on the clipboard.
-    if (!HasTextBox(targetHwnd)) {
+    spot := TextBoxState(targetHwnd)
+    if (spot = "none") {
         session_Reactivate(previousHwnd)
         return "notpasted"
     }
     ; Send the paste, let the keys arrive, go back, and restore the clipboard a moment later.
     session_PasteKeys(targetHwnd)
-    ButtonSetState("done")
+    if (spot = "box")
+        ButtonSetState("done")
     Sleep(200)
     session_Reactivate(previousHwnd)
+    ; A web page with no box picked may ignore the paste, so the words stay on the clipboard.
+    if (spot = "page")
+        return "notpasted"
     session_RestoreLater(previousClip)
     return "pasted"
 }
