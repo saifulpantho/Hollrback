@@ -92,19 +92,21 @@ StopOtherCopies() {
         }
 }
 
-; Move one file, trying again for about 5 seconds in case something is holding it for a moment.
+; Move one file, trying again for about 5 seconds in case something is holding it; an existing target is never overwritten.
 MoveWithRetry(from, to) {
+    code := 0
     Loop 20 {
-        try {
-            ; No overwrite flag: with it, AutoHotkey can report "file not found" in place of Windows' real error.
-            FileMove(from, to)
+        ; Windows' own move is used, because AutoHotkey's FileMove failed on the installed program where this worked.
+        if DllCall("MoveFileW", "Str", from, "Str", to, "Int")
             return
-        } catch as err {
-            if (A_Index = 20)
-                throw err
+        ; Keep Windows' error code before anything else changes it.
+        code := A_LastError
+        if (A_Index < 20)
             Sleep(250)
-        }
     }
+    ; Hand the code to the caller, which writes it to errors.log.
+    A_LastError := code
+    throw OSError(code)
 }
 
 ; Copy one file to its real name and check it arrived whole, trying again for about 5 seconds.
