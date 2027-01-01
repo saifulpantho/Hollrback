@@ -107,6 +107,32 @@ MoveWithRetry(from, to) {
     }
 }
 
+; Copy one file to its real name and check it arrived whole, trying again for about 5 seconds.
+CopyWithRetry(from, to) {
+    Loop 20 {
+        try {
+            FileCopy(from, to, true)
+            if (FileGetSize(to) != FileGetSize(from))
+                throw Error("The copy is not the same size.")
+            return
+        } catch as err {
+            if (A_Index = 20)
+                throw err
+            Sleep(250)
+        }
+    }
+}
+
+; Delete one file if it is there, trying again for about 5 seconds.
+DeleteWithRetry(path) {
+    Loop 20 {
+        try FileDelete(path)
+        if !FileExist(path)
+            return
+        Sleep(250)
+    }
+}
+
 ; Copy the program into its permanent home; only its own files, and write down which ones.
 CopyToHome(from, home) {
     from := FullPath(from)
@@ -117,39 +143,47 @@ CopyToHome(from, home) {
         Loop Files, from "\" part "\*", "FR"
             files.Push(SubStr(A_LoopFileFullPath, StrLen(from) + 2))
     list := ""
-    swapped := []
+    ; Each file being replaced or added, and whether an older one was set aside for it.
+    changed := []
+    newHome := !DirExist(home)
     ; The file being worked on and where it was going, kept for the error log.
     current := "", destination := ""
     try {
-        ; Copy everything beside the old files first, so a failure here changes nothing.
-        for name in files {
-            current := name, destination := home "\" name ".new"
-            SplitPath(home "\" name, , &parent)
-            DirCreate(parent)
-            FileCopy(from "\" name, home "\" name ".new", true)
-            list .= name "`n"
-        }
-        ; Then swap them in, keeping each old file until all are in place.
+        ; Copy straight to the real names, because Windows can hold a just-written program and refuse to rename it.
         for name in files {
             current := name, destination := home "\" name
-            if FileExist(home "\" name) {
-                ; A leftover from an earlier copy would block the move.
-                try FileDelete(home "\" name ".old")
-                MoveWithRetry(home "\" name, home "\" name ".old")
+            SplitPath(destination, , &parent)
+            DirCreate(parent)
+            older := false
+            if FileExist(destination) {
+                ; An older copy is moved out of the way first, so it can be put back if anything fails.
+                try FileDelete(destination ".old")
+                MoveWithRetry(destination, destination ".old")
+                older := true
             }
-            swapped.Push(name)
-            MoveWithRetry(home "\" name ".new", home "\" name)
+            changed.Push({name: name, older: older})
+            CopyWithRetry(from "\" name, destination)
+            list .= name "`n"
         }
     } catch as err {
         ; Add the Windows error code and the file to the message that goes in errors.log; read the code before the clean-up changes it.
         code := A_LastError
         err.Message .= " (Windows error " code ", file " current ", to " destination ")"
-        for name in swapped
-            try FileMove(home "\" name ".old", home "\" name, true)
-        for name in files
-            try FileDelete(home "\" name ".new")
+        ; Undo: take away what was copied and put the older files back.
+        for item in changed {
+            target := home "\" item.name
+            DeleteWithRetry(target)
+            if (item.older)
+                try MoveWithRetry(target ".old", target)
+        }
+        ; A failed first copy leaves no empty folders; DirDelete never removes a folder that has something in it.
+        for part in ["dashboard\web", "dashboard", "defaults"]
+            try DirDelete(home "\" part)
+        if (newHome)
+            try DirDelete(home)
         throw err
     }
+    ; The older files are not needed once every new one is in place.
     for name in files
         try FileDelete(home "\" name ".old")
     ; The list is what Remove Hollrback is allowed to delete.
